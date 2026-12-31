@@ -1,7 +1,7 @@
-<svg viewBox="-199 0 910 512" width="1280" height="720" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>g path{animation:flow 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.17s)}@keyframes flow{from{transform:translate(-16px,16px)}to{transform:translate(16px,-16px)}}@media (prefers-reduced-motion:reduce){path{animation:none}}</style>
 
-<rect x="-199" width="910" height="512" fill="black"/>
+<rect width="512" height="512" fill="black"/>
 <mask id="mask0_4324_290" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
 <rect width="512" height="512" fill="white"/>
 </mask>

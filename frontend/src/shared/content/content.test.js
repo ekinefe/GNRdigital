@@ -12,9 +12,9 @@ describe('launch content', () => {
                 expect(existsSync(`public${p.image}`)).toBe(true)
                 expect(p.imageAlt).toBeTruthy()
             }
-            if (p.imageMotion) {
-                expect(p.image, `${p.id} needs a still picture for reduced effects`).toBeTruthy()
-                expect(existsSync(`public${p.imageMotion}`)).toBe(true)
+            if (p.logo) {
+                expect(p.logo.still, `${p.id} needs a still logo for reduced effects`).toBeTruthy()
+                for (const file of Object.values(p.logo)) expect(existsSync(`public${file}`)).toBe(true)
             }
             if (p.url) expect(p.url).toMatch(/^https:\/\//)
         }

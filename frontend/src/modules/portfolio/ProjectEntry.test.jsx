@@ -43,13 +43,15 @@ describe('ProjectEntry summary', () => {
     })
 })
 
-describe('ProjectEntry animated picture (ALLOY)', () => {
+describe('ProjectEntry small animated logo (ALLOY)', () => {
     afterEach(() => act(() => setReduceEffects(false)))
 
     it('shows the animated logo, and the still one when effects are reduced', () => {
         show('alloy')
-        expect(screen.getByRole('img')).toHaveAttribute('src', '/projects/alloy-loader.svg')
+        const logo = document.querySelector('img')
+        expect(logo).toHaveAttribute('src', '/projects/alloy-loader.svg')
+        expect(logo).toHaveAttribute('width', '96')
         act(() => setReduceEffects(true))
-        expect(screen.getByRole('img')).toHaveAttribute('src', '/projects/alloy.webp')
+        expect(document.querySelector('img')).toHaveAttribute('src', '/projects/alloy.webp')
     })
 })

@@ -8,7 +8,7 @@ import NotFound from '@/shared/errors/NotFound';
 import LoadingLine from '@/shared/animations/LoadingLine';
 import { useProjects } from '@/shared/content/useProjects';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
-import ProjectImage from './ProjectImage';
+import ProjectLogo from './ProjectLogo';
 import { STATUS, showPrivateRepo } from './projectStatus';
 
 const WHAT_IT_MEANS = {
@@ -35,6 +35,7 @@ const ProjectDetail = () => {
                 <Link to="/projects" className="flex items-center gap-2 text-cyber-muted hover:text-cyber-pink transition-colors font-mono text-sm w-fit mb-8">
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" /> All projects
                 </Link>
+                {project.logo && <ProjectLogo logo={project.logo} className="mb-6" />}
                 <p className="font-mono text-sm text-cyber-muted mb-2">{project.kind}</p>
                 <h1 className="text-4xl md:text-5xl font-mono font-bold text-white tracking-tighter mb-4">{project.name}</h1>
                 <p className="flex flex-wrap items-center gap-3 font-mono text-sm mb-8">
@@ -43,7 +44,7 @@ const ProjectDetail = () => {
                 </p>
                 <p className="font-mono text-cyber-text leading-relaxed mb-8">{project.summary}</p>
 
-                {project.image && <ProjectImage project={project} className="mb-8" />}
+                {project.image && <img src={project.image} alt={project.imageAlt} width="1280" height="720" className="w-full h-auto border border-cyber-border mb-8" />}
 
                 <div className="flex flex-wrap items-center gap-3 mb-10">
                     {project.url && <a href={project.url} target="_blank" rel="noreferrer"><CyberButton variant="primary" icon={ExternalLink}>Live site</CyberButton></a>}
