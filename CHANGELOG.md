@@ -16,6 +16,7 @@ First public launch: static portfolio on one Cloudflare Worker.
 - Projects: ALLOY, CNN Art Exhibition, CW Keyer and Trainer (diploma project), WEK English Practice and Application Tracker, with pictures. ALLOY shows its small animated logo.
 
 ### Changed
+- Project pages redesigned: each project has its own longer story, facts and pictures instead of a copy of its card; the cards are shorter.
 - Planned Lost, Ticket Manager and Voucher Tool details updated; Gym Tracker removed (ALLOY replaces it).
 - Hosting moves from Pages to a Worker; Supabase removed.
 

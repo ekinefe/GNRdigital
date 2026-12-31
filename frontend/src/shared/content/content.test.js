@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { projects } from './projects'
+import { projectDetails } from './projectDetails'
 
 const routes = [...readFileSync('src/app/App.jsx', 'utf8').matchAll(/path="([^"]+)"/g)].map((m) => m[1])
 
@@ -38,8 +39,27 @@ describe('projects', () => {
     })
 })
 
+describe('project pages', () => {
+    it('every built-in project has a longer story of its own, with pictures that exist', () => {
+        expect(Object.keys(projectDetails).sort()).toEqual(projects.map((p) => p.id).sort())
+        for (const p of projects) {
+            const { lead, facts, sections } = projectDetails[p.id]
+            const story = JSON.stringify([lead, sections])
+            expect(facts.length, p.id).toBeLessThanOrEqual(4)
+            expect(sections.length, p.id).toBeGreaterThanOrEqual(3)
+            expect(story.length, `${p.id}: the page must say more than the card`).toBeGreaterThan(2 * [p.summary, ...p.points].join('').length)
+            for (const line of [p.summary, ...p.points]) expect(story, p.id).not.toContain(line)
+            for (const { figure } of sections) {
+                if (!figure) continue
+                expect(existsSync(`public${figure.src}`), figure.src).toBe(true)
+                expect(figure.alt && figure.caption && figure.width && figure.height, figure.src).toBeTruthy()
+            }
+        }
+    })
+})
+
 describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () => {
-    const text = ['src/shared/content/about.js', 'src/shared/content/projects.js', 'src/shared/config/profile.js']
+    const text = ['src/shared/content/about.js', 'src/shared/content/projects.js', 'src/shared/content/projectDetails.js', 'src/shared/config/profile.js']
         .map((f) => readFileSync(f, 'utf8')).join('\n')
 
     it('has none of the outdated or overstated claims', () => {

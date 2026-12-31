@@ -6,6 +6,7 @@
 // exists; set `url` and `status: 'live'` when it does (workers.dev now, a subdomain of the portfolio domain later).
 // Public URLs come from shared/config/profile.js, never typed here.
 // Optional per project: url (live site), image + imageAlt (screenshot in public/projects/),
+// The long text of a project's own page is in projectDetails.js, not here.
 // logo ({ still, motion }: a small logo; motion is an animated version, shown unless effects are reduced),
 // caseStudy (an internal route), learned (a short "what I learned" line, shown when present),
 // noRepo: true for something with no repo at all, e.g. the home lab or a local-only project (no "PRIVATE REPO" label).
@@ -17,7 +18,7 @@ export const projects = [
         id: 'planned-lost',
         name: 'Planned Lost',
         kind: 'Web app',
-        summary: 'A walking-route planner for four European cities: pick places, get a walking order, export to Google Maps.',
+        summary: 'A walking-route planner for European cities: pick places, get a walking order, export to Google Maps.',
         tech: ['React', 'TypeScript', 'Cloudflare Workers', 'D1'],
         points: [
             'Founder and lead developer; built with one friend. Accounts, sharing, a blog and a role-based admin panel.',
@@ -40,7 +41,6 @@ export const projects = [
         points: [
             'Every entry is saved on the device first and synced later, so logging works without a connection. Retries are safe and deletions sync too.',
             'Training plans, goals, run and workout logging, charts and a muscle map, with a library of 876 exercises.',
-            'The same domain code runs in the browser and on the server, so both follow the same rules.',
             'Sign-in, an admin panel and explicit consent before any health data is stored.',
         ],
         status: 'live',
@@ -59,7 +59,6 @@ export const projects = [
         points: [
             'Neural style transfer with a pretrained VGG19 network: the photo keeps its scene and takes on the colours and brush strokes of the chosen style.',
             'Visitors upload a photo, pick one of 19 styles or their own picture, and wait in a queue for the result.',
-            'The pictures are made on my home server. It only connects out to the site, so nothing at home is open to the internet.',
             'A daily budget, per-person limits and a consent step; visitors can delete their own pictures.',
         ],
         status: 'live',
@@ -77,11 +76,8 @@ export const projects = [
         summary: 'My diploma project: one device for sending, receiving and learning Morse code (CW). You press a paddle, it makes dots and dashes of the right length, plays the tone and shows the text. It will work alone or with a desktop app over USB.',
         tech: ['ESP32-S3', 'KiCad', 'ngspice', 'Wokwi', 'FreeCAD', 'Python'],
         points: [
-            'Why: some radios have no keyer or a poor one, and the training software I first used was closed source and did not run on Linux. I want one open device that solves both.',
             'Sending: from the paddle, five message buttons or the PC, at 5 to 40 words per minute. It can key a radio through optocouplers, so a fault in my circuit should not reach the radio.',
             'Receiving: it will decode Morse from a built-in microphone or a radio cable without a PC, and show the text on an LCD.',
-            'Safety first: the headphone level is limited by the circuit itself. I checked it and six other critical parts in a simulator before soldering anything.',
-            'New compared with my 2026 hobby keyer: an ESP32-S3 instead of an Arduino Nano, receiving, and isolated radio outputs. The desktop app will handle settings and training.',
             'Now: the circuit is drawn and simulated, and the board and box are being designed. Next: a working prototype in February 2027, then the firmware features and the desktop app.',
         ],
         status: 'soon',
@@ -102,7 +98,6 @@ export const projects = [
             '600 questions: 200 from the university’s sample papers and 400 AI-generated ones for extra practice.',
             'A mock exam with 50 questions in 60 minutes, graded at the end.',
             'Retry past mistakes, flag questions and train the weakest section. Progress stays in the browser, with no account.',
-            'Works offline and has a searchable user manual.',
         ],
         status: 'live',
         repo: null,
@@ -121,7 +116,6 @@ export const projects = [
         tech: ['Python', 'faster-whisper', 'Ollama', 'OCR'],
         points: [
             'Local speech recognition (faster-whisper), a local LLM for translation (Ollama) and OCR for burned-in subtitles; nothing is uploaded.',
-            'Built in October 2026.',
         ],
         status: 'live',
         repo: null,
@@ -149,10 +143,10 @@ export const projects = [
         id: 'voucher-tool',
         name: 'Accounting Voucher Tool',
         kind: 'Tool',
-        summary: 'Turns bank exports into balanced accounting vouchers for a housing cooperative.',
+        summary: 'Turns bank exports into balanced accounting vouchers for a cooperative.',
         tech: ['Python', 'FastAPI', 'Selenium'],
         points: [
-            'Replaced a broken Excel VBA macro for a housing cooperative (834 members), with optional auto-fill into its web portal.',
+            'Replaced a broken Excel VBA macro for a cooperative, with optional auto-fill into its web portal.',
             '130+ pytest tests; builds for Windows, Linux and macOS.',
         ],
         status: 'live',
@@ -183,7 +177,7 @@ export const projects = [
         tech: ['C++', 'Qt6', 'Python'],
         points: [
             'Developed a cross-platform (Windows/Linux) training app to interface with the hardware keyer.',
-            'Features adaptive difficulty and live performance tracking for error-free long-form text training.',
+            'Drills for receiving and sending, with charts of the accuracy and the characters with the most errors.',
         ],
         status: 'live',
         repo: profile.repos.cwTrainer,
@@ -293,7 +287,6 @@ export const toolProjects = [
 ];
 
 export const experiments = [
-    { name: 'PixelART (Python)', text: 'A generative art algorithm using randomized color-flow logic for unique digital transitions.' },
     { name: 'YT Video Downloader (Python)', text: 'Terminal utility to fetch high-bitrate audio directly from YouTube servers.' },
     { name: 'Focus Timer CLI (C++)', text: 'A productivity tool utilizing the ncurses library for a functional terminal UI.' },
     { name: 'Security & Web Tools', text: 'Developed a high-entropy Password Generator (Python) and various Web Scrapers (Selenium) for automation and data practice.' },
