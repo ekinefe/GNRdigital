@@ -30,7 +30,7 @@ describe('Home hero', () => {
 })
 
 describe('Home below the hero', () => {
-    it('lists every measured result from the data file, as before and after where there is a pair', () => {
+    it('lists every result from the data file, as before and after where there is a pair', () => {
         wrap()
         const list = screen.getByRole('region', { name: /results so far/i })
         for (const { before, after, what } of about.results) {
@@ -47,9 +47,6 @@ describe('Home below the hero', () => {
 
     it('every result is backed by a point in the internship entry, so the numbers are not invented twice', () => {
         const points = about.log.find((g) => g.key === 'professional').entries.flatMap((e) => e.points ?? []).join(' ')
-        for (const { before, after } of about.results.filter((r) => r.before)) {
-            expect(points).toContain(before.replace(' ', ' '))
-            expect(points).toContain(after)
-        }
+        for (const { after, what } of about.results) expect(points).toContain(`${after} ${what}`)
     })
 })
