@@ -22,7 +22,7 @@ frontend/functions/
 
 The backend follows [ADR 0013](adr/0013-domain-and-app-backend.md) (after *Laravel Beyond CRUD*). The frontend keeps its feature modules; `modules/admin` is an application over several subjects.
 
-GNRdigital is only the portfolio (ADR 0007). Brandbook Maker, CV Maker and Gym Tracker are separate projects; this site links to them from `shared/content/projects.js`.
+GNRdigital is only the portfolio (ADR 0007). Brandbook Maker and CV Maker are separate projects; this site links to them from `shared/content/projects.js`.
 
 ## Repo layout
 One app folder, `frontend/`, holds both the SPA (`src/`) and the backend (`functions/`). `docs/` and `.github/workflows/` sit at the repo root. The folder was deliberately not renamed to `web/` (GNR-141), and the Worker will be called `gnrdigital`. See the README for the tree.

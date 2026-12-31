@@ -13,8 +13,10 @@ First public launch: static portfolio on one Cloudflare Worker.
 - CI: audit, lint, tests, build, bundle budget, security sweep.
 - CV at `/cv.pdf`, linked from `/card`, Contact and About; it opens in a new tab.
 - `shared/config/features.js`: `blog: false` hides the blog (nav, footer, command palette, sitemap, `/blog` routes) until the first public post.
+- Projects: ALLOY, CNN Art Exhibition, the CW diploma project, WEK English Practice, Application Tracker, GNR-CRM and Pixel Painter, most of them with pictures. ALLOY uses its animated logo (`imageMotion`).
 
 ### Changed
+- Planned Lost, Ticket Manager and Voucher Tool details updated; Gym Tracker removed (ALLOY replaces it).
 - Hosting moves from Pages to a Worker; Supabase removed.
 
 ### Security
