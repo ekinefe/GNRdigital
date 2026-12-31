@@ -9,7 +9,7 @@
 export const projectDetails = {
     'planned-lost': {
         lead: 'Planning a day on foot in a new city usually means many open tabs, copied pins and guessing which order makes sense. Planned Lost does that part: you choose the places, it puts them in a sensible walking order and hands the route to Google Maps.',
-        facts: [['Role', 'Founder and lead developer'], ['Team', 'Two people'], ['Cities', '15 in Europe'], ['Stage', 'Live, before the full launch']],
+        facts: [['Role', 'Founder and lead developer'], ['Team', 'Two people'], ['Cities', '13+ in Europe'], ['Stage', 'Live, before the full launch']],
         sections: [
             {
                 title: 'How it works',
