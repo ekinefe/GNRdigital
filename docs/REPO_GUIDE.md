@@ -58,7 +58,7 @@ Set in Cloudflare Workers Builds → Settings → **Build** → Variables and se
 | `PROFILE_EMAIL` | Email on Contact, `/card`, footer, legal pages, `.vcf` | `profile.js` |
 | `PROFILE_LINKEDIN` | LinkedIn URL (`https://` only) | `profile.js` |
 | `PROFILE_GITHUB` | GitHub URL (`https://` only) | `profile.js` |
-| `PROFILE_INSTAGRAM` | Instagram URL; the button appears once set | none |
+| `PROFILE_INSTAGRAM` | Instagram URL (`https://` only) | `profile.js` |
 | `CARD_PHONE` | Phone, only in the `.vcf` from Save contact; never in the app bundle | none |
 
 `PROFILE_*` values end up in the public JavaScript (they are shown on the site anyway). An invalid value is ignored with a warning in the build log.
