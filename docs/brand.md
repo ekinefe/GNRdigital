@@ -52,12 +52,13 @@ The look is a terminal: a plain near-black background, monospace, one pink accen
 - The background is plain near-black (no grid or pattern; the grid was removed). Do not put a box or bordered column around page content; `PageShell` is just a centred container.
 - Width: every page uses `PageShell`, which has one width (`max-w-screen-2xl`, 1536px), the same as the header and footer, so the content always lines up with the logo. Text-heavy content keeps its line length inside it (`max-w-2xl` to `max-w-4xl`), left-aligned. Gutters are `px-4` on phones and `md:px-10` above.
 - Page top: every page except Home starts with `PageHeader` (`shared/layout/PageHeader.jsx`): `/TITLE_` typed in once, an optional one-line description, then one thin rule. Do not write a page `<h1>` by hand.
+- A project page (`/projects/:id`) must say more than its card: the card has the summary and two or three points, the page has the story, how it works, decisions, limits and more pictures. The long text lives in `shared/content/projectDetails.js` and never repeats the card (a test checks it). Wide screens put the section heading on the left and the text on the right.
 - Sections inside a page use `SectionHeading` (`shared/ui/SectionHeading.jsx`): `// TITLE` in plain words, an optional path-like line (`/projects/featured`) and an optional action on the right. Section headings do not animate.
 - Sections are separated by space and, at most, one thin rule (`border-t border-cyber-border`). Cards (`border border-cyber-border`) are for things that are really separate items such as a project, not for every group of text.
 - Mobile first: no horizontal scroll from 320px up. Long unbroken headings use `[overflow-wrap:anywhere]`.
 
 ### Motion and effects
-- Motion is rare and means something. The Home donut is the one always-moving thing; everything else moves only in answer to the visitor (hover, focus, open, copy).
+- Motion is rare and means something. The Home donut and the small ALLOY logo on its project card (`logo.motion`, with a still version for reduced effects) are the only always-moving things; everything else moves only in answer to the visitor (hover, focus, open, copy).
 - Always go through `shared/config/effects.js`; respect the OS setting and the footer "Reduce effects" switch. Use the duration tokens (`duration-fast`, `-base`, `-slow`). Heavy effects sit in `SceneBoundary` and stop off screen or in a hidden tab. More in `docs/architecture.md` (Motion rules).
 - ASCII art is decorative: `aria-hidden`, never the only place something is said, and limited to the places in `docs/ascii.md` (the Home donut, the 404 and empty states, and two loading patterns that exist only while something loads). The scanline overlay is a visitor choice, off by default.
 

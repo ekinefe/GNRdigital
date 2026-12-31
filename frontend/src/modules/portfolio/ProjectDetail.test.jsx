@@ -5,6 +5,7 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import ProjectDetail from './ProjectDetail'
 import Projects from './Projects'
 import { projects, toolProjects } from '@/shared/content/projects'
+import { projectDetails } from '@/shared/content/projectDetails'
 import { resetProjectsCache } from '@/shared/content/useProjects'
 
 globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} }
@@ -15,12 +16,16 @@ const none = () => vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(
 const at = (path) => render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/projects" element={<Projects />} /><Route path="/projects/:id" element={<ProjectDetail />} /><Route path="*" element={<p>other</p>} /></Routes></MemoryRouter>)
 
 describe('project page', () => {
-    it('shows a built-in project with its status, summary and a way back', async () => {
+    it('shows a built-in project with its status, its own story and a way back', async () => {
         none()
         const p = projects[0]
         at(`/projects/${p.id}`)
         expect(await screen.findByRole('heading', { level: 1, name: p.name })).toBeInTheDocument()
-        expect(screen.getByText(p.summary)).toBeInTheDocument()
+        expect(screen.getByText(projectDetails[p.id].lead)).toBeInTheDocument()
+        for (const section of projectDetails[p.id].sections) expect(screen.getByRole('heading', { level: 2, name: new RegExp(section.title.replace('?', '\\?')) })).toBeInTheDocument()
+        // the card already says these; the page must not repeat them
+        expect(screen.queryByText(p.summary)).not.toBeInTheDocument()
+        for (const point of p.points) expect(screen.queryByText(point)).not.toBeInTheDocument()
         expect(screen.getByText(/Works today/)).toBeInTheDocument()
         expect(screen.getByRole('link', { name: /All projects/ })).toHaveAttribute('href', '/projects')
     })
@@ -32,9 +37,11 @@ describe('project page', () => {
         expect(screen.queryByRole('link', { name: /Live site/ })).not.toBeInTheDocument()
     })
     it('finds a project that only exists in the admin list, once the server has answered', async () => {
-        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ managed: true, projects: [{ id: 'new-one', group: 'project', name: 'New One', kind: 'Web app', summary: 'Only in the database.', tech: ['D1'], points: [], status: 'live', repo: null, url: null, featured: false, inAbout: false }] }), { status: 200 }))
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ managed: true, projects: [{ id: 'new-one', group: 'project', name: 'New One', kind: 'Web app', summary: 'Only in the database.', tech: ['D1'], points: ['From the admin panel.'], status: 'live', repo: null, url: null, featured: false, inAbout: false }] }), { status: 200 }))
         at('/projects/new-one')
         expect(await screen.findByRole('heading', { level: 1, name: 'New One' })).toBeInTheDocument()
+        expect(screen.getByText('Only in the database.')).toBeInTheDocument()
+        expect(screen.getByText('From the admin panel.')).toBeInTheDocument()
     })
     it('shows the not-found page for an unknown project', async () => {
         none()
