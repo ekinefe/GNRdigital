@@ -64,7 +64,8 @@ describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () =>
 
     it('has none of the outdated or overstated claims', () => {
         for (const old of ['40 Jira', 'about 60', '5 client projects', 'Istanbul', 'Endless Abroad', '9.9 MB',
-            'Built an employee onboarding', 'AI blog CMS', 'team of 3', '18336a20a', 'plannedlost.gnrdigital']) {
+            'Built an employee onboarding', 'AI blog CMS', 'team of 3', '18336a20a', 'plannedlost.gnrdigital',
+            '65+', '85+', 'bakery', '0.313', '92 KB']) {
             expect(text, old).not.toContain(old)
         }
     })
@@ -72,8 +73,8 @@ describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () =>
     it('has the CV numbers for the internship, and the current ones for Planned Lost (counted 2026-12-31, newer than the CV)', async () => {
         const { about } = await import('./about')
         const intern = about.log.find((g) => g.key === 'professional').entries[0]
-        expect(intern.points.join(' ')).toMatch(/65\+ Jira tickets and 85\+ pull requests across 10\+ projects/)
-        expect(about.results.map((r) => r.after)).toEqual(['0.006', '92 KB', '85+ pull requests'])
+        expect(intern.points.join(' ')).toMatch(/10\+ projects in a 6-person IT team: 80\+ Jira tickets and 80\+ merged pull requests/)
+        expect(about.results.map((r) => r.after)).toEqual(['80+ pull requests'])
         const planned = projects.find((p) => p.id === 'planned-lost')
         expect(planned.points.join(' ')).toMatch(/1,000\+ commits, 390\+ merged pull requests and 2,200\+ automated tests/)
     })
