@@ -116,7 +116,9 @@ export const about = {
     ],
     // Results shown on Home: counts from the internship entry above, with the same numbers as my CV (a test checks they match).
     results: [
-        { before: '', after: '80+ pull requests', what: '80+ Jira tickets across 10+ projects' },
+        { before: '', after: '80+', what: 'merged pull requests' },
+        { before: '', after: '80+', what: 'Jira tickets' },
+        { before: '', after: '10+', what: 'projects' },
     ],
     certificates: [
         { name: 'ChatGPT Prompt Engineering for Developers', issuer: 'DeepLearning.AI', when: 'August 2025' },

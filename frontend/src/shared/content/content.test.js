@@ -74,7 +74,7 @@ describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () =>
         const { about } = await import('./about')
         const intern = about.log.find((g) => g.key === 'professional').entries[0]
         expect(intern.points.join(' ')).toMatch(/10\+ projects in a 6-person IT team: 80\+ Jira tickets and 80\+ merged pull requests/)
-        expect(about.results.map((r) => r.after)).toEqual(['80+ pull requests'])
+        expect(about.results.map((r) => `${r.after} ${r.what}`)).toEqual(['80+ merged pull requests', '80+ Jira tickets', '10+ projects'])
         const planned = projects.find((p) => p.id === 'planned-lost')
         expect(planned.points.join(' ')).toMatch(/1,000\+ commits, 390\+ merged pull requests and 2,200\+ automated tests/)
     })

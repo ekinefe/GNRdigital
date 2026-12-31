@@ -5,8 +5,8 @@ import { about } from '@/shared/content/about';
 // Numbers from my work, from `about.results`. A "before to after" pair is a measured improvement; a single value is a count.
 const HomeResults = () => (
     <section aria-labelledby="results-heading" className="py-16 border-t border-cyber-border">
-        <SectionHeading id="results-heading" title="Results so far" path="/work/measured" className="mb-10" />
-        <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading id="results-heading" title="Results so far" path="/work/internship" className="mb-10" />
+        <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-3">
             {about.results.map(({ before, after, what }) => (
                 <div key={what} className="border-l-2 border-cyber-border pl-5">
                     <dt className="font-mono text-2xl md:text-3xl font-bold text-white [overflow-wrap:anywhere]">

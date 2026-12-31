@@ -47,8 +47,6 @@ describe('Home below the hero', () => {
 
     it('every result is backed by a point in the internship entry, so the numbers are not invented twice', () => {
         const points = about.log.find((g) => g.key === 'professional').entries.flatMap((e) => e.points ?? []).join(' ')
-        for (const { before, after, what } of about.results) {
-            for (const number of `${before} ${after} ${what}`.match(/\d[\d.,]*\+?/g)) expect(points).toContain(number)
-        }
+        for (const { after, what } of about.results) expect(points).toContain(`${after} ${what}`)
     })
 })
