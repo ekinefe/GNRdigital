@@ -35,7 +35,7 @@ export const profile = {
     get email() { return fromEnv('email', 'ekinefegnr@gmail.com'); },
     get github() { return fromEnv('github', 'https://github.com/ekinefe'); },
     get linkedin() { return fromEnv('linkedin', 'https://www.linkedin.com/in/ekin-efe-gungor/'); },
-    get instagram() { return fromEnv('instagram', null); }, // the /card and Contact buttons show once it is set
+    get instagram() { return fromEnv('instagram', 'https://www.instagram.com/ekin_efe_gungor/'); }, // last button on /card and Contact
     cv: '/cv.pdf', // public/cv.pdf: replace that file to update the CV (it is the one PDF .gitignore lets through)
     repos: {
         cwKeyer: 'https://github.com/ekinefe/CW_keyer-GNR',
