@@ -1,9 +1,10 @@
 import React from 'react'
-import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { describe, it, expect, afterEach } from 'vitest'
+import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import ProjectEntry from './ProjectEntry'
 import { projects } from '@/shared/content/projects'
+import { setReduceEffects } from '@/shared/config/effects'
 
 const show = (id) => render(<MemoryRouter><ProjectEntry project={projects.find((p) => p.id === id)} detailed /></MemoryRouter>)
 
@@ -32,5 +33,23 @@ describe('ProjectEntry screenshot', () => {
         show('transcripter')
         expect(screen.queryByRole('img')).toBeNull()
         expect(document.querySelector('[class*="lg:grid-cols"]')).toBeNull()
+    })
+})
+
+describe('ProjectEntry summary', () => {
+    it('says what the project is on the detailed card', () => {
+        show('wek-practice')
+        expect(screen.getByText(/unofficial practice app for the WEK English exam/)).toBeInTheDocument()
+    })
+})
+
+describe('ProjectEntry animated picture (ALLOY)', () => {
+    afterEach(() => act(() => setReduceEffects(false)))
+
+    it('shows the animated logo, and the still one when effects are reduced', () => {
+        show('alloy')
+        expect(screen.getByRole('img')).toHaveAttribute('src', '/projects/alloy-loader.svg')
+        act(() => setReduceEffects(true))
+        expect(screen.getByRole('img')).toHaveAttribute('src', '/projects/alloy.webp')
     })
 })

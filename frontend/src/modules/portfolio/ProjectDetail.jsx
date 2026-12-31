@@ -8,11 +8,12 @@ import NotFound from '@/shared/errors/NotFound';
 import LoadingLine from '@/shared/animations/LoadingLine';
 import { useProjects } from '@/shared/content/useProjects';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
+import ProjectImage from './ProjectImage';
 import { STATUS, showPrivateRepo } from './projectStatus';
 
 const WHAT_IT_MEANS = {
     live: 'Works today.',
-    soon: 'Planned, not live yet. There is no address to open.',
+    soon: 'Planned or in progress, not live yet. There is no address to open.',
     paused: 'On hold for now.',
 };
 
@@ -42,7 +43,7 @@ const ProjectDetail = () => {
                 </p>
                 <p className="font-mono text-cyber-text leading-relaxed mb-8">{project.summary}</p>
 
-                {project.image && <img src={project.image} alt={project.imageAlt} width="1280" height="720" className="w-full h-auto border border-cyber-border mb-8" />}
+                {project.image && <ProjectImage project={project} className="mb-8" />}
 
                 <div className="flex flex-wrap items-center gap-3 mb-10">
                     {project.url && <a href={project.url} target="_blank" rel="noreferrer"><CyberButton variant="primary" icon={ExternalLink}>Live site</CyberButton></a>}

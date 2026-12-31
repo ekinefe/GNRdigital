@@ -12,6 +12,10 @@ describe('launch content', () => {
                 expect(existsSync(`public${p.image}`)).toBe(true)
                 expect(p.imageAlt).toBeTruthy()
             }
+            if (p.imageMotion) {
+                expect(p.image, `${p.id} needs a still picture for reduced effects`).toBeTruthy()
+                expect(existsSync(`public${p.imageMotion}`)).toBe(true)
+            }
             if (p.url) expect(p.url).toMatch(/^https:\/\//)
         }
     })
@@ -45,12 +49,12 @@ describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () =>
         }
     })
 
-    it('has the CV numbers for the internship and Planned Lost', async () => {
+    it('has the CV numbers for the internship, and the current ones for Planned Lost (counted 2026-12-31, newer than the CV)', async () => {
         const { about } = await import('./about')
         const intern = about.log.find((g) => g.key === 'professional').entries[0]
         expect(intern.points.join(' ')).toMatch(/65\+ Jira tickets and 85\+ pull requests across 10\+ projects/)
         expect(about.results.map((r) => r.after)).toEqual(['0.006', '92 KB', '85+ pull requests'])
         const planned = projects.find((p) => p.id === 'planned-lost')
-        expect(planned.points.join(' ')).toMatch(/750\+ commits, 250\+ merged pull requests and 1,900\+ automated tests/)
+        expect(planned.points.join(' ')).toMatch(/1,000\+ commits, 390\+ merged pull requests and 2,200\+ automated tests/)
     })
 })
