@@ -65,7 +65,7 @@ describe('card pages', () => {
     it('lists a button for every link set in profile.js and hides the empty ones', () => {
         const links = cardLinks()
         expect(links.map((l) => l.href)).toEqual(expect.arrayContaining(['/', '/projects', profile.cv, profile.linkedin, profile.github, `mailto:${profile.email}`, VCARD_PATH]))
-        expect(links.some((l) => l.label === 'Instagram')).toBe(Boolean(profile.instagram))
+        expect(links.at(-1)).toMatchObject({ label: 'Instagram', href: profile.instagram, detail: '@ekin_efe_gungor' })
         expect(links.every((l) => l.href && l.detail)).toBe(true)
     })
 

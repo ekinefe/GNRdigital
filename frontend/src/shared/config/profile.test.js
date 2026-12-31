@@ -10,7 +10,7 @@ describe('profile build variables (GNR-182)', () => {
         expect(profile.email).toMatch(/@/)
         expect(profile.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\//)
         expect(profile.github).toMatch(/^https:\/\/github\.com\//)
-        expect(profile.instagram).toBe(null)
+        expect(profile.instagram).toMatch(/^https:\/\/www\.instagram\.com\//)
         expect(invalidProfileEnv()).toEqual([])
     })
 
