@@ -1,6 +1,6 @@
 # GNRdigital
 
-Personal portfolio of Ekin Efe Gungor ("GNR" from the surname, "digital" from what I make with it). It is only the portfolio. Brandbook Maker, CV Maker and Gym Tracker (on hold) are separate projects with their own Workers; this site links to them (ADR 0007).
+Personal portfolio of Ekin Efe Gungor ("GNR" from the surname, "digital" from what I make with it). It is only the portfolio. Brandbook Maker and CV Maker are separate projects with their own Workers; this site links to them (ADR 0007).
 
 - Where things are: [docs/REPO_GUIDE.md](docs/REPO_GUIDE.md) · layout rules and access levels: [docs/architecture.md](docs/architecture.md)
 - How we work (branches, commits, PRs): [docs/WORKFLOW.md](docs/WORKFLOW.md), [CONTRIBUTING.md](CONTRIBUTING.md) · rules for AI assistants: [CLAUDE.md](CLAUDE.md)

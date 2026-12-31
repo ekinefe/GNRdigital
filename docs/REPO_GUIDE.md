@@ -3,7 +3,7 @@
 One page. For the layout rules and access levels see [architecture.md](architecture.md); for wording see [copy.md](copy.md).
 
 ## What this is
-A personal portfolio site (`frontend/`) that is only the portfolio. Brandbook Maker, CV Maker and Gym Tracker are separate projects (ADR 0007); this site links to them from `shared/content/projects.js`.
+A personal portfolio site (`frontend/`) that is only the portfolio. Brandbook Maker and CV Maker are separate projects (ADR 0007); this site links to them from `shared/content/projects.js`.
 
 ## Folders
 | Path | What it is |
