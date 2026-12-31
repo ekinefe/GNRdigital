@@ -9,7 +9,7 @@
 export const projectDetails = {
     'planned-lost': {
         lead: 'Planning a day on foot in a new city usually means many open tabs, copied pins and guessing which order makes sense. Planned Lost does that part: you choose the places, it puts them in a sensible walking order and hands the route to Google Maps.',
-        facts: [['Role', 'Founder and lead developer'], ['Team', 'Two people'], ['Cities', '15 in Europe'], ['Stage', 'Live, before the full launch']],
+        facts: [['Role', 'Founder and lead developer'], ['Team', 'Two people'], ['Cities', '13+ in Europe'], ['Stage', 'Live, before the full launch']],
         sections: [
             {
                 title: 'How it works',
@@ -260,7 +260,7 @@ export const projectDetails = {
     },
     'cw-keyer': {
         lead: 'Morse code depends on timing: a dash is three dots long, and the gaps matter as much as the tones. A keyer does the timing for you. You only decide which side of the paddle to press. This is the hobby version that my diploma project now continues.',
-        facts: [['Role', 'Solo project'], ['Board', 'Arduino Nano'], ['Published', 'February 2026'], ['Speed', '5 to 45 words per minute']],
+        facts: [['Role', 'Solo project'], ['Boards', 'Arduino Uno, then Nano'], ['Published', 'February 2026'], ['Speed', '5 to 45 words per minute']],
         sections: [
             {
                 title: 'What it does',
