@@ -45,8 +45,8 @@ export const profile = {
     },
     // Live sites of my own projects.
     sites: { plannedLost: 'https://plannedlost.com/' },
-    location: { city: 'Warsaw', country: 'PL', timeZone: 'Europe/Warsaw' },
-    // Shown as the badge on Home. Set open: false to hide it.
+    location: { city: 'Warsaw', country: 'PL', countryName: 'Poland', timeZone: 'Europe/Warsaw' },
+    // Said under the buttons on Home. Set open: false to hide it.
     availability: { open: true, text: 'Open to work' },
     license: { name: 'MIT', url: 'https://github.com/ekinefe/GNRHUB_' }, // repo root: a /blob/.../LICENSE link 404s until LICENSE reaches the default branch
     dyrk1a: 'https://dyrk1aprot.com',
