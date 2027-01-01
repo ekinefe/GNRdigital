@@ -54,7 +54,7 @@ export const about = {
                     org: 'Endigitals, IT team, remote',
                     current: true,
                     points: [
-                        'Contributed to 10+ projects in a 6-person IT team: 80+ Jira tickets and 80+ merged pull requests covering new features, changes and fixes.',
+                        'Contributed to 10+ projects in a 6-person IT team: 88 pull requests and 86 Jira tickets covering new features, changes and fixes.',
                         'Built one client website with online ordering from scratch.',
                         'For each ticket: clarified the requirement, built the change with Claude Code, tested it and handed it to the team lead for review.',
                     ],
@@ -114,10 +114,11 @@ export const about = {
             ],
         },
     ],
-    // Results shown on Home: counts from the internship entry above, with the same numbers as my CV (a test checks they match).
+    // Results shown on Home: counts from the internship entry above, with the same numbers (a test checks they match).
+    // Exact on 2027-01-01; the CV rounds them down to 80+.
     results: [
-        { before: '', after: '80+', what: 'merged pull requests' },
-        { before: '', after: '80+', what: 'Jira tickets' },
+        { before: '', after: '88', what: 'pull requests' },
+        { before: '', after: '86', what: 'Jira tickets' },
         { before: '', after: '10+', what: 'projects' },
     ],
     certificates: [

@@ -71,11 +71,11 @@ describe('matches the CV (Ekin_Efe_Gungor_CV.tex is the source of truth)', () =>
         }
     })
 
-    it('has the CV numbers for the internship, and the current ones for Planned Lost (counted 2026-12-31, newer than the CV)', async () => {
+    it('has the internship numbers (counted 2027-01-01; the CV rounds them down to 80+), and the current ones for Planned Lost (counted 2026-12-31, newer than the CV)', async () => {
         const { about } = await import('./about')
         const intern = about.log.find((g) => g.key === 'professional').entries[0]
-        expect(intern.points.join(' ')).toMatch(/10\+ projects in a 6-person IT team: 80\+ Jira tickets and 80\+ merged pull requests/)
-        expect(about.results.map((r) => `${r.after} ${r.what}`)).toEqual(['80+ merged pull requests', '80+ Jira tickets', '10+ projects'])
+        expect(intern.points.join(' ')).toMatch(/10\+ projects in a 6-person IT team: 88 pull requests and 86 Jira tickets/)
+        expect(about.results.map((r) => `${r.after} ${r.what}`)).toEqual(['88 pull requests', '86 Jira tickets', '10+ projects'])
         const planned = projects.find((p) => p.id === 'planned-lost')
         expect(planned.points.join(' ')).toMatch(/1,000\+ commits, 390\+ merged pull requests and 2,200\+ automated tests/)
     })
