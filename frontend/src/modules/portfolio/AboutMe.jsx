@@ -65,17 +65,17 @@ const AboutMe = () => {
 
                             {/* Actions */}
                             <div className="flex flex-wrap gap-2 pt-2">
+                                <a href={profile.cv} target="_blank" rel="noreferrer">
+                                    <CyberButton variant="primary" icon={FileText}>View CV</CyberButton>
+                                </a>
                                 <a href={`mailto:${profile.email}`}>
-                                    <CyberButton variant="secondary" icon={Mail}>Email me</CyberButton>
+                                    <CyberButton variant="ghost" icon={Mail}>Email me</CyberButton>
                                 </a>
                                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                                     <CyberButton variant="ghost" icon={Linkedin}>LinkedIn</CyberButton>
                                 </a>
                                 <a href={profile.github} target="_blank" rel="noreferrer">
                                     <CyberButton variant="ghost" icon={Github}>GitHub</CyberButton>
-                                </a>
-                                <a href={profile.cv} target="_blank" rel="noreferrer">
-                                    <CyberButton variant="ghost" icon={FileText}>CV</CyberButton>
                                 </a>
                             </div>
                         </div>

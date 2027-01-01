@@ -28,7 +28,7 @@ export const about = {
         testing: ['PHPUnit', 'Vitest', 'pytest'],
         tools: ['Git', 'GitHub Actions', 'Bitbucket', 'Jira', 'Docker', 'Cloudflare Workers', 'Linux (Fedora, Ubuntu)', 'nginx', 'systemd', 'Tailscale', 'SSH', 'Windows', 'Google Workspace admin'],
         ai: ['Claude Code', 'OpenAI API', 'Ollama'],
-        hardware: ['Arduino', 'KiCad', 'soldering', 'I2C', 'UART/serial', 'interrupts', 'PC hardware'],
+        hardware: ['Arduino', 'KiCad', 'FreeCAD', 'soldering', 'I2C', 'UART/serial', 'interrupts', 'PC hardware'],
     },
     // Newest first. `current: true` marks what I am still doing; those come first.
     log: [

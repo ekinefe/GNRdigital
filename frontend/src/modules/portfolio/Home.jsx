@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, FileText } from 'lucide-react';
+import { Mail, User } from 'lucide-react';
 import CyberButton from '@/shared/ui/CyberButton';
 import PageShell from '@/shared/layout/PageShell';
 import AsciiDonut from '@/shared/animations/AsciiDonut';
@@ -28,7 +28,7 @@ const Home = () => {
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                         <Link to="/contact"><CyberButton variant="primary" icon={Mail}>Get in touch</CyberButton></Link>
-                        <a href={profile.cv} target="_blank" rel="noopener noreferrer"><CyberButton variant="secondary" icon={FileText}>View CV</CyberButton></a>
+                        <Link to="/about"><CyberButton variant="secondary" icon={User}>About me</CyberButton></Link>
                         <Link to="/projects"><CyberButton variant="ghost">All projects</CyberButton></Link>
                     </div>
                     <p className="mt-8 text-sm text-cyber-muted">

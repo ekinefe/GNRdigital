@@ -14,11 +14,10 @@ describe('Home hero', () => {
         for (const link of screen.getAllByRole('link', { name: /get in touch/i })) expect(link).toHaveAttribute('href', '/contact')
         expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects')
     })
-    it('says what I do and opens the CV in a new tab', () => {
+    it('says what I do and links to the About page', () => {
         wrap()
         expect(screen.getByText('Junior full-stack developer')).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: /view cv/i })).toHaveAttribute('href', profile.cv)
-        expect(screen.getByRole('link', { name: /view cv/i })).toHaveAttribute('target', '_blank')
+        expect(screen.getByRole('link', { name: 'About me' })).toHaveAttribute('href', '/about')
     })
     it('shows availability and the local time of the owner', () => {
         wrap()

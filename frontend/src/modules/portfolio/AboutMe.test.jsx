@@ -10,11 +10,12 @@ globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconne
 const wrap = () => render(<MemoryRouter><AboutMe /></MemoryRouter>)
 
 describe('About page', () => {
-    it('opens the CV (public/cv.pdf) in a new tab next to LinkedIn and GitHub', () => {
+    it('puts the CV (public/cv.pdf, in a new tab) before the other links', () => {
         wrap()
-        const cv = screen.getByRole('link', { name: 'CV' })
+        const cv = screen.getByRole('link', { name: 'View CV' })
         expect(cv).toHaveAttribute('href', profile.cv)
         expect(cv).toHaveAttribute('target', '_blank')
+        expect(cv.compareDocumentPosition(screen.getByRole('link', { name: /email me/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     })
     it('shows the skills as plain labelled lines built from the data file', () => {
         wrap()
