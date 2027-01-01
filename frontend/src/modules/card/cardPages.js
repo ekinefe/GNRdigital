@@ -36,17 +36,6 @@ export const displayName = (name = about.name) => {
     return [...parts, family.toUpperCase()].join(' ');
 };
 
-// The name typed in once with a blinking "_" cursor, like PageHeader on the other pages (same 100ms delay and
-// 75ms per letter), but in CSS because these pages have no JavaScript. The font is monospace, so each letter is
-// 1ch minus the heading's letter-spacing. Screen readers get the plain name; reduced motion shows it at once.
-function typedName() {
-    const name = displayName();
-    const n = [...name].length;
-    return `<span class="sr-only">${esc(name)}</span><span class="type" aria-hidden="true">`
-        + `<span class="typed" style="width:calc(${n} * (1ch - 0.02em));animation-duration:${n * 75}ms;animation-timing-function:steps(${n},end)">${esc(name)}</span>`
-        + '<span class="cur">_</span></span>';
-}
-
 /** The buttons on /card, in order (shared with the Contact page). */
 export const cardLinks = contactLinks;
 
@@ -61,19 +50,12 @@ main{width:100%;max-width:30rem}
 main.wide{max-width:34rem}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid rgb(var(--cyber-cyan));outline-offset:2px}
-.prompt{font-size:0.75rem;color:rgb(var(--cyber-muted))}
-.prompt b{color:rgb(var(--cyber-pink));font-weight:400}
 h1{margin-top:0.75rem;font-size:1.875rem;line-height:1.15;font-weight:800;letter-spacing:-0.02em;overflow-wrap:anywhere}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.type{display:inline-flex;white-space:nowrap}
-.typed{display:inline-block;overflow:hidden;animation-name:type;animation-delay:100ms;animation-fill-mode:both}
-.cur{margin-left:0.1em;font-weight:400;color:rgb(var(--cyber-pink));animation:blink 1s step-end infinite}
-@keyframes type{from{width:0}}@keyframes blink{50%{opacity:0}}
 .role{margin-top:0.5rem;font-size:0.875rem;color:rgb(var(--cyber-muted))}
 .links{list-style:none;padding:0;margin-top:2rem;display:grid;gap:0.5rem}
 .link{display:flex;align-items:center;gap:0.75rem;min-height:3rem;padding:0.75rem 1rem;border:1px solid rgb(var(--cyber-border));border-radius:var(--r);transition:border-color 150ms,color 150ms}
 .link svg{flex:none}
-.link span{font-size:0.875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.link span{font-size:0.875rem;font-weight:700}
 .link small{margin-left:auto;font-size:0.75rem;color:rgb(var(--cyber-muted));text-align:right;overflow-wrap:anywhere}
 .link i{font-style:normal;color:rgb(var(--cyber-muted))}
 .link:hover{border-color:rgb(var(--cyber-pink));color:rgb(var(--cyber-pink))}
@@ -97,7 +79,7 @@ footer{margin-top:2rem;font-size:0.75rem;color:rgb(var(--cyber-muted))}
 .url svg{width:1rem;height:1rem;flex:none}
 .back{justify-content:center;margin-top:0.5rem}
 @media (min-width:768px){h1{font-size:2.25rem}.center h1{font-size:1.875rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.typed,.cur{animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
 function page({ title, description, url, body, tokens, wide = false, script = '' }) {
     return `<!doctype html>
@@ -138,9 +120,8 @@ export function cardPageHtml({ origin, tokens }) {
         description: `${displayName()}: ${about.role}. ${profile.location.city}, ${profile.location.country}.`,
         url: origin + CARD_PATH,
         tokens,
-        body: `<p class="prompt" aria-hidden="true">${esc(brand.prompt)}<b>$</b> whoami</p>
-<h1>${typedName()}</h1>
-<p class="role">${esc(about.role)}<br>${esc(profile.location.city)}, ${esc(profile.location.country)}</p>
+        body: `<h1>${esc(displayName())}</h1>
+<p class="role">${esc(about.role.split(' | ').join(', '))}<br>${esc(profile.location.city)}, ${esc(profile.location.country)}</p>
 <ul class="links">
 ${items}
 </ul>
@@ -164,7 +145,7 @@ export function sharePageHtml({ origin, tokens }) {
         body: `<input type="checkbox" id="qr-light" class="flip">
 <div class="center">
 <div class="qr">${qrSvg(target, { label: `QR code that opens ${target}` })}</div>
-<h1>${typedName()}</h1>
+<h1>${esc(displayName())}</h1>
 <a class="url" href="${esc(target)}" title="Share or copy this address">${icon(Share2)}<span class="url-text" aria-live="polite">${esc(shortUrl(target))}</span></a>
 </div>
 <label class="link toggle" for="qr-light">${icon(Contrast)}<span class="to-light">Light QR for older phones</span><span class="to-dark">Back to dark QR</span></label>

@@ -19,8 +19,8 @@ const AboutMe = () => {
                 <div className="space-y-16 pb-24">
                     {featuredProjects.length > 0 && (
                         <section aria-labelledby="projects-selected">
-                            <SectionHeading id="projects-selected" title="Selected projects" path="/projects/selected" />
-                            <div className="space-y-8">
+                            <SectionHeading id="projects-selected" title="Selected projects" />
+                            <div className="space-y-12">
                                 {featuredProjects.map((project) => <ProjectEntry key={project.id} project={project} detailed />)}
                             </div>
                         </section>
@@ -28,7 +28,7 @@ const AboutMe = () => {
 
                     {others.length > 0 && (
                         <section aria-labelledby="projects-more">
-                            <SectionHeading id="projects-more" title="More projects" path="/projects/more" />
+                            <SectionHeading id="projects-more" title="More projects" />
                             <ul className="grid gap-x-12 lg:grid-cols-2">
                                 {others.map((project) => <ProjectRow key={project.id} project={project} />)}
                             </ul>
@@ -37,23 +37,21 @@ const AboutMe = () => {
 
                     {/* Tools that are their own projects */}
                     <section aria-labelledby="projects-tools">
-                        <SectionHeading id="projects-tools" title="Separate tools" path="/projects/tools" />
-                        <div className="space-y-8">
+                        <SectionHeading id="projects-tools" title="Separate tools" />
+                        <div className="space-y-12">
                             {toolProjects.map((project) => <ProjectEntry key={project.id} project={project} detailed />)}
                         </div>
                     </section>
 
                     <section aria-labelledby="projects-experiments">
-                        <SectionHeading id="projects-experiments" title="Experiments and utilities" path="/projects/experiments" />
-                        <div className="border border-cyber-border bg-cyber-black p-5">
-                            <ul className="space-y-4 text-cyber-muted font-mono text-sm">
+                        <SectionHeading id="projects-experiments" title="Experiments and utilities" />
+                        <ul className="space-y-4 max-w-3xl text-cyber-text text-sm leading-relaxed">
                                 {experiments.map((item) => (
                                     <li key={item.name}>
-                                        <span className="text-cyber-pink">&gt;</span> <span className="text-white font-bold">{item.name}:</span> {item.text}
+                                        <span className="text-white font-bold">{item.name}:</span> {item.text}
                                     </li>
                                 ))}
                             </ul>
-                        </div>
                     </section>
                 </div>
         </PageShell>

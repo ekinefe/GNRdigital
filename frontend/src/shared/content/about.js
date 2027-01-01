@@ -30,11 +30,11 @@ export const about = {
         ai: ['Claude Code', 'OpenAI API', 'Ollama'],
         hardware: ['Arduino', 'KiCad', 'soldering', 'I2C', 'UART/serial', 'interrupts', 'PC hardware'],
     },
-    // Each group renders as a `git log`. Newest first. `current: true` gets the highlighted node.
+    // Newest first. `current: true` marks what I am still doing; those come first.
     log: [
         {
             key: 'education',
-            title: 'EDUCATION',
+            title: 'Education',
             entries: [
                 {
                     when: '2023 – June 2027 (expected)',
@@ -46,7 +46,7 @@ export const about = {
         },
         {
             key: 'professional',
-            title: 'PROFESSIONAL_EXPERIENCE',
+            title: 'Professional experience',
             entries: [
                 {
                     when: 'August 2026 – Present',
@@ -72,7 +72,7 @@ export const about = {
         },
         {
             key: 'other',
-            title: 'OTHER_EXPERIENCE',
+            title: 'Other experience',
             entries: [
                 {
                     when: 'July 2024 – Present',

@@ -12,7 +12,7 @@ const tones = {
 
 export default function Badge({ tone = 'neutral', className = '', children }) {
     return (
-        <span className={twMerge('inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-xs uppercase tracking-wider', tones[tone], className)}>
+        <span className={twMerge('inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-xs', tones[tone], className)}>
             {children}
         </span>
     );

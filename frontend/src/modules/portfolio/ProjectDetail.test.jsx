@@ -26,7 +26,7 @@ describe('project page', () => {
         // the card already says these; the page must not repeat them
         expect(screen.queryByText(p.summary)).not.toBeInTheDocument()
         for (const point of p.points) expect(screen.queryByText(point)).not.toBeInTheDocument()
-        expect(screen.getByText(/Works today/)).toBeInTheDocument()
+        expect(screen.queryByText(/Coming soon|On hold/)).toBeNull()
         expect(screen.getByRole('link', { name: /All projects/ })).toHaveAttribute('href', '/projects')
     })
     it('says plainly that a planned tool is not live and offers no live link', async () => {

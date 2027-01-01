@@ -31,7 +31,7 @@ export default function Tabs({ tabs, defaultKey }) {
                         aria-controls={`${base}-panel-${t.key}`}
                         tabIndex={t.key === active ? 0 : -1}
                         onClick={() => setActive(t.key)}
-                        className={`px-4 py-2 font-mono text-sm uppercase tracking-wider border-b-2 -mb-px transition-colors focus-visible:ring-2 focus-visible:ring-cyber-cyan focus:outline-none ${
+                        className={`px-4 py-2 font-mono text-sm border-b-2 -mb-px transition-colors focus-visible:ring-2 focus-visible:ring-cyber-cyan focus:outline-none ${
                             t.key === active ? 'border-cyber-pink text-cyber-pink' : 'border-transparent text-cyber-muted hover:text-cyber-text'
                         }`}
                     >

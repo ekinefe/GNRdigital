@@ -1,14 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import NotFound from './NotFound'
 import Unauthorized from './Unauthorized'
 import ServerError from './ServerError'
-
-// Mock animations to prevent Canvas errors
-vi.mock('@/shared/animations/FuzzyText', () => ({
-    default: ({ children }) => <div data-testid="mock-fuzzy">{children}</div>
-}))
 
 describe('Error Pages Routing', () => {
     it('renders the NotFound (404) page', () => {
@@ -19,8 +14,8 @@ describe('Error Pages Routing', () => {
                 </Routes>
             </MemoryRouter>
         )
-        expect(screen.getByText(/ERR_PAGE_NOT_FOUND/i)).toBeInTheDocument()
-        expect(screen.getByText(/cd \/bad-url/)).toBeInTheDocument()
+        expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
+        expect(screen.getByText(/nothing at \/bad-url/)).toBeInTheDocument()
     })
 
     it('offers the closest real page for a typo, and none for nonsense', () => {
@@ -45,7 +40,7 @@ describe('Error Pages Routing', () => {
                 </Routes>
             </MemoryRouter>
         )
-        expect(screen.getByText(/Access Denied/i)).toBeInTheDocument()
+        expect(screen.getByText(/This page is private/)).toBeInTheDocument()
     })
 
     it('renders the ServerError (500) page', () => {
@@ -56,7 +51,7 @@ describe('Error Pages Routing', () => {
                 </Routes>
             </MemoryRouter>
         )
-        expect(screen.getByText(/CRITICAL SYSTEM FAILURE/i)).toBeInTheDocument()
+        expect(screen.getByText(/Something went wrong/)).toBeInTheDocument()
     })
 })
 describe('Landmarks (GNR-39)', () => {

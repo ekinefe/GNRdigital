@@ -140,7 +140,7 @@ const BlogList = () => {
                                     </div>
                                 </div>
                             )}
-                            <button type="button" onClick={clearAll} className="font-mono text-sm text-cyber-pink hover:underline">[ CLEAR_FILTERS ]</button>
+                            <button type="button" onClick={clearAll} className="font-mono text-sm text-cyber-pink hover:underline">Clear filters</button>
                         </EmptyState>
                     )}
                     {shown.length > 0 && (

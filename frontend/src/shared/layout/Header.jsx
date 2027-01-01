@@ -2,7 +2,7 @@ import React, { useEffect, useId, useState } from 'react';
 import Wordmark from '@/shared/ui/Wordmark';
 import ScrollProgress from './ScrollProgress';
 import { Link, useLocation } from 'react-router-dom';
-import { House, NotebookPen, Menu, X, PersonStanding, Mail, Code, QrCode } from 'lucide-react';
+import { Menu, X, QrCode } from 'lucide-react';
 import { SHARE_PATH } from '@/shared/config/cardPaths';
 import { features } from '@/shared/config/features';
 
@@ -34,15 +34,15 @@ const Header = () => {
 
     // Centralized Navigation Data (keeps code DRY)
     const navItems = [
-        { path: "/", icon: House, label: "Home" },
-        { path: "/projects", icon: Code, label: "Portfolio" },
-        features.blog && { path: "/blog", icon: NotebookPen, label: "Blog" },
-        { path: "/about", icon: PersonStanding, label: "About" },
-        { path: "/contact", icon: Mail, label: "Contact" }
+        { path: "/", label: "Home" },
+        { path: "/projects", label: "Portfolio" },
+        features.blog && { path: "/blog", label: "Blog" },
+        { path: "/about", label: "About" },
+        { path: "/contact", label: "Contact" }
     ].filter(Boolean);
 
     return (
-        <header className="fixed top-0 left-0 w-full z-header border-b border-cyber-border bg-cyber-black/90 backdrop-blur-md">
+        <header className="fixed top-0 left-0 w-full z-header border-b border-cyber-border bg-cyber-black">
             <div className={`max-w-screen-2xl mx-auto px-4 md:px-10 ${scrolled ? 'h-14' : 'h-16'} transition-[height] duration-base flex items-center justify-between`}>
 
                 {/* === LEFT: LOGO === */}
@@ -59,17 +59,16 @@ const Header = () => {
                             key={item.path}
                             to={item.path}
                             className={`
-                                relative group flex items-center gap-2 px-2 lg:px-4 py-2 font-mono text-sm uppercase tracking-wider transition-all duration-300
+                                relative group flex items-center gap-2 px-2 lg:px-4 py-2 font-mono text-sm transition-all duration-300
                                 ${isActive(item.path) ? 'text-cyber-pink' : 'text-cyber-muted hover:text-white'}
                             `}
                         >
-                            {item.icon && <item.icon aria-hidden="true" className={`w-4 h-4 transition-transform duration-300 ${isActive(item.path) ? 'scale-110' : 'group-hover:scale-110'}`} />}
                             <span>{item.label}</span>
 
-                            {/* Active Indicator (The "LED" Line) */}
+                            {/* The current page */}
                             <span className={`
                                 absolute bottom-0 left-0 h-[2px] bg-cyber-pink transition-all duration-300
-                                ${isActive(item.path) ? 'w-full' : 'w-0 group-hover:w-full group-hover:bg-cyber-border'}
+                                ${isActive(item.path) ? 'w-full' : 'w-0'}
                             `} />
                         </Link>
                     ))}
@@ -79,7 +78,7 @@ const Header = () => {
                 <a
                     href={SHARE_PATH}
                     aria-label="Share"
-                    className="hidden md:inline-flex items-center gap-2 ml-2 px-3 lg:px-4 py-2 border border-cyber-border font-mono text-sm uppercase tracking-wider text-cyber-text hover:border-cyber-pink hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+                    className="hidden md:inline-flex items-center gap-2 ml-2 px-3 lg:px-4 py-2 border border-cyber-border font-mono text-sm text-cyber-text hover:border-cyber-pink hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
                 >
                     <QrCode aria-hidden="true" className="w-4 h-4" />
                     <span className="hidden lg:inline">Share</span>{/* icon only on narrow tablets so the row fits */}
@@ -110,9 +109,9 @@ const Header = () => {
             <ScrollProgress />
 
             {/* === MOBILE MENU OVERLAY === */}
-            {/* Terminal list: no boxes, thin rules between rows; the current page is pink with a "> ... _" prompt. */}
+            {/* A plain list with thin rules between rows; the current page is pink. */}
             {isMobileMenuOpen && (
-                <div id={menuId} className="md:hidden absolute top-full left-0 w-full bg-cyber-black border-b border-cyber-border shadow-2xl">
+                <div id={menuId} className="md:hidden absolute top-full left-0 w-full bg-cyber-black border-b border-cyber-border">
                     <nav aria-label="Mobile" className="flex flex-col px-4 py-4 font-mono">
                         {navItems.map((item) => {
                             const active = isActive(item.path);
@@ -122,19 +121,16 @@ const Header = () => {
                                     to={item.path}
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`flex items-center gap-2 py-4 border-b border-cyber-border/60 text-base uppercase tracking-wider transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan ${active ? 'text-cyber-pink' : 'text-cyber-text hover:text-cyber-pink'}`}
+                                    className={`flex items-center gap-2 py-4 border-b border-cyber-border/60 text-base transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan ${active ? 'text-cyber-pink' : 'text-cyber-text hover:text-cyber-pink'}`}
                                 >
-                                    <span aria-hidden="true" className={active ? '' : 'invisible'}>&gt;</span>
                                     <span>{item.label}</span>
-                                    {active && <span aria-hidden="true">_</span>}
                                 </Link>
                             );
                         })}
                         <a
                             href={SHARE_PATH}
-                            className="flex items-center gap-2 py-4 text-base uppercase tracking-wider text-cyber-muted hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+                            className="flex items-center gap-2 py-4 text-base text-cyber-muted hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
                         >
-                            <span aria-hidden="true" className="invisible">&gt;</span>
                             <span>Share</span>
                             <QrCode aria-hidden="true" className="w-4 h-4" />
                         </a>

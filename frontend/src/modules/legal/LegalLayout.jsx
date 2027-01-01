@@ -2,23 +2,22 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-// Shared frame for Privacy and Terms: back link, themed header, numbered sections, last-updated line.
+// Shared frame for Privacy and Terms: back link, title, numbered sections, last-updated line.
 // A plain document column (no card), narrow enough for comfortable line length.
-export const LegalLayout = ({ icon: Icon, iconClass, title, tag, updated, children }) => (
+export const LegalLayout = ({ title, version, updated, children }) => (
     <main id="main" className="min-h-screen p-4 py-12 flex justify-center">
         <div className="max-w-3xl w-full">
             <div className="mb-6">
                 <Link to="/" className="flex items-center gap-2 text-cyber-muted hover:text-cyber-pink transition-colors font-mono text-sm w-fit">
-                    <ArrowLeft className="w-4 h-4" /> RETURN_TO_PREVIOUS
+                    <ArrowLeft className="w-4 h-4" /> Back to home
                 </Link>
             </div>
 
             <div className="relative">
                 <div className="flex items-center gap-4 border-b border-cyber-border pb-6 mb-8">
-                    <Icon className={`w-8 h-8 ${iconClass}`} />
                     <div>
-                        <h1 className="text-3xl font-sans font-bold text-white uppercase tracking-widest">{title}</h1>
-                        <p className="font-mono text-xs text-cyber-muted mt-1">{tag} · Last updated: <time dateTime={updated}>{updated}</time></p>
+                        <h1 className="text-3xl font-bold text-white tracking-tight">{title}</h1>
+                        <p className="text-sm text-cyber-muted mt-1">{version ? `Version ${version}. ` : ''}Last updated: <time dateTime={updated}>{updated}</time></p>
                     </div>
                 </div>
 
@@ -30,9 +29,9 @@ export const LegalLayout = ({ icon: Icon, iconClass, title, tag, updated, childr
 
 export const Section = ({ n, title, children }) => (
     <section>
-        <h2 className="text-cyber-cyan text-lg mb-2 flex items-center gap-2">
-            <span className="text-cyber-pink">{n}.</span> {title}
+        <h2 className="text-white font-bold text-lg mb-2">
+            {n ? `${Number(n)}. ` : ''}{title}
         </h2>
-        <div className="pl-6 border-l border-cyber-border/50 text-cyber-muted space-y-3">{children}</div>
+        <div className="text-cyber-text space-y-3">{children}</div>
     </section>
 );

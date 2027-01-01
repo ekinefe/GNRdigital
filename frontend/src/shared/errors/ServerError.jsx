@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ServerCrash, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
+import CyberButton from '@/shared/ui/CyberButton';
 import ErrorScreen from './ErrorScreen';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
 
@@ -29,21 +30,14 @@ const ServerError = () => {
 
     return (
         <ErrorScreen
-            code="500 ERROR"
-            heading="CRITICAL SYSTEM FAILURE"
-            tone="alert"
-            icon={<ServerCrash className="w-20 h-20 text-cyber-offline animate-pulse" />}
-            log={['DIAGNOSTIC REPORT:', 'The central processing unit encountered an unrecoverable exception.', 'Connection to the mainframe has been severed.', 'Recommendation: Immediate manual override (Refresh).']}
+            code="500"
+            heading="Something went wrong"
+            text="The page could not be shown. Reload it, and if it happens again, please write to me."
             autoRetry={autoRetry}
             actions={
                 <>
-                    <button onClick={reload} className="inline-flex items-center gap-2 px-8 py-3 bg-cyber-offline text-black font-bold hover:bg-white transition-all duration-300 font-mono uppercase tracking-wider cursor-pointer">
-                        <RefreshCw className="w-4 h-4" />
-                        <span>Initiate Reboot</span>
-                    </button>
-                    <Link to="/" className="inline-flex items-center gap-2 px-8 py-3 border border-zinc-700 text-zinc-400 hover:border-cyber-pink hover:text-cyber-pink transition-all duration-300 font-mono uppercase tracking-wider">
-                        <span>Safe Mode (Home)</span>
-                    </Link>
+                    <CyberButton type="button" variant="primary" icon={RefreshCw} onClick={reload}>Reload the page</CyberButton>
+                    <Link to="/"><CyberButton variant="secondary">Back to home</CyberButton></Link>
                 </>
             }
         />

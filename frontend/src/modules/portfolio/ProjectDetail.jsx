@@ -11,10 +11,9 @@ import { projectDetails } from '@/shared/content/projectDetails';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
 import ProjectLogo from './ProjectLogo';
 import ProjectSection from './ProjectSection';
-import { STATUS, showPrivateRepo } from './projectStatus';
+import { statusNote, showPrivateRepo } from './projectStatus';
 
 const WHAT_IT_MEANS = {
-    live: 'Works today.',
     soon: 'Planned or in progress, not live yet. There is no address to open.',
     paused: 'On hold for now.',
 };
@@ -31,7 +30,7 @@ const ProjectDetail = () => {
 
     if (!project) return ready ? <NotFound /> : <PageShell><div className="pt-24"><LoadingLine>Loading...</LoadingLine></div></PageShell>;
 
-    const status = STATUS[project.status] ?? STATUS.soon;
+    const note = statusNote(project);
     const details = projectDetails[project.id];
     return (
         <PageShell>
@@ -44,21 +43,18 @@ const ProjectDetail = () => {
                     <div className="min-w-0 max-w-3xl">
                         {project.logo && <ProjectLogo logo={project.logo} className="mb-6" />}
                         <p className="font-mono text-sm text-cyber-muted mb-2">{project.kind}</p>
-                        <h1 className="text-4xl md:text-5xl font-mono font-bold text-white tracking-tighter mb-4 [overflow-wrap:anywhere]">{project.name}</h1>
-                        <p className="flex flex-wrap items-center gap-3 font-mono text-sm mb-6">
-                            <span className={`px-2 py-0.5 border rounded text-xs ${status.className}`}>{status.label}</span>
-                            <span className="text-cyber-muted">{WHAT_IT_MEANS[project.status] ?? ''}</span>
-                        </p>
+                        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tighter leading-tight mb-4 [overflow-wrap:anywhere]">{project.name}</h1>
+                        {note && <p className="text-sm text-cyber-muted mb-6">{note}. {WHAT_IT_MEANS[project.status] ?? ''}</p>}
                         <p className="font-mono text-cyber-text leading-relaxed">{details?.lead ?? project.summary}</p>
                         <div className="flex flex-wrap items-center gap-3 mt-8 empty:hidden">
                             {project.url && <a href={project.url} target="_blank" rel="noreferrer"><CyberButton variant="primary" icon={ExternalLink}>Live site</CyberButton></a>}
                             {project.repo ? (
                                 <a href={project.repo} target="_blank" rel="noreferrer"><CyberButton variant="ghost" icon={Github}>Source code</CyberButton></a>
-                            ) : project.status === 'live' && showPrivateRepo(project) ? <span className="text-cyber-muted text-xs font-mono">PRIVATE REPO</span> : null}
+                            ) : project.status === 'live' && showPrivateRepo(project) ? <span className="text-cyber-muted text-sm">Private repo</span> : null}
                             {project.caseStudy && <Link to={project.caseStudy}><CyberButton variant="ghost" icon={BookOpen}>Case study</CyberButton></Link>}
                         </div>
                     </div>
-                    {project.image && <img src={project.image} alt={project.imageAlt} width="1280" height="720" className="w-full h-auto border border-cyber-border" />}
+                    {project.image && <img src={project.image} alt={project.imageAlt} width="1280" height="720" className="w-full h-auto" />}
                 </header>
 
                 {details?.facts && (
