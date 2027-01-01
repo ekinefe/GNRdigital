@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'; import { Link } from 'react-router-dom';
 import { brand } from '@/shared/config/brand';
-import { Terminal, Cpu, Network, Globe, ChevronRight, LucidePersonStanding, Mail, Code } from 'lucide-react';
+import { Terminal, Cpu, Network, Globe, ChevronRight, FileText, Mail, Code } from 'lucide-react';
 import CyberButton from '@/shared/ui/CyberButton';
 import CyberCard from '@/shared/ui/CyberCard';
 import SectionHeading from '@/shared/ui/SectionHeading';
@@ -81,15 +81,15 @@ const Home = () => {
                                 </h1>
                                 <p className="flex gap-3 text-xl md:text-2xl font-mono text-cyber-muted">
                                     <span aria-hidden="true">&gt;</span>
-                                    <Reserve text="CS Student (AI & Data Science)"><TextType
-                                        text={["CS Student (AI & Data Science)"]}
+                                    <Reserve text="Junior Full-Stack Developer"><TextType
+                                        text={["Junior Full-Stack Developer"]}
                                         initialDelay={1000}
                                         typingSpeed={75}
                                         pauseDuration={1500}
                                         loop={false}
                                         showCursor
                                         cursorCharacter="_"
-                                        // texts={["CS Student (AI & Data Science)"]}
+                                        // texts={["Junior Full-Stack Developer"]}
                                         deletingSpeed={50}
                                         variableSpeedEnabled={false}
                                         variableSpeedMin={60}
@@ -106,13 +106,13 @@ const Home = () => {
                                 <Link to="/projects">
                                     <CyberButton variant="secondary" icon={Code}>View projects</CyberButton>
                                 </Link>
-                                <Link to="/about">
-                                    <CyberButton variant="ghost" icon={LucidePersonStanding}>More About Me</CyberButton>
-                                </Link>
+                                <a href={profile.cv} target="_blank" rel="noopener noreferrer">
+                                    <CyberButton variant="secondary" icon={FileText}>View CV</CyberButton>
+                                </a>
                             </div>
 
                             <p className="text-lg text-cyber-text/80 max-w-lg leading-relaxed font-sans">
-                                I build web apps and small tools that remove manual steps, from features on existing Laravel projects to a live React app on Cloudflare, plus embedded C++ on Arduino. I am looking for a team to learn from and ship with.
+                                I build web apps with Laravel, React and TypeScript, and small tools that remove manual steps. I am a web developer intern and a final-year Computer Science student (AI and Data Science), looking for a team to learn from and ship with.
                             </p>
 
                         </div>
@@ -200,7 +200,7 @@ const Home = () => {
                             }
                         />
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                             {featuredProjects.map((project) => (
                                 <CyberCard key={project.id} title={`${project.name.replace(/ \(.*\)$/, '').toUpperCase()} (${project.kind.toUpperCase()})`} className="h-full">
@@ -213,17 +213,15 @@ const Home = () => {
                                             <span key={t} className="px-2 py-1 bg-cyber-panel border border-cyber-border text-xs font-mono rounded text-cyber-muted">{t}</span>
                                         ))}
                                     </div>
-                                    {project.repo ? (
-                                        <a href={project.repo} target="_blank" rel="noreferrer" className="text-cyber-pink text-xs font-mono hover:underline">
-                                            SOURCE_CODE &gt;&gt;
-                                        </a>
-                                    ) : project.url ? (
-                                        <a href={project.url} target="_blank" rel="noreferrer" className="text-cyber-pink text-xs font-mono hover:underline">
-                                            VISIT_SITE &gt;&gt;
-                                        </a>
-                                    ) : showPrivateRepo(project) ? (
-                                        <span className="text-cyber-muted text-xs font-mono">PRIVATE REPO</span>
-                                    ) : null}
+                                    <div className="flex flex-wrap items-center gap-x-6 text-xs font-mono">
+                                        <Link to={`/projects/${project.id}`} aria-label={`How ${project.name} works`} className="inline-flex items-center min-h-10 text-cyber-pink hover:underline">
+                                            HOW_IT_WORKS &gt;&gt;
+                                        </Link>
+                                        {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 text-cyber-muted hover:text-cyber-pink">LIVE_SITE</a>}
+                                        {project.repo ? (
+                                            <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 text-cyber-muted hover:text-cyber-pink">SOURCE_CODE</a>
+                                        ) : showPrivateRepo(project) ? <span className="text-cyber-muted">PRIVATE REPO</span> : null}
+                                    </div>
                                 </CyberCard>
                             ))}
                         </div>

@@ -25,7 +25,7 @@ describe('App Routing System', () => {
         }
 
         // Home content that renders immediately (the typed hero text animates in later).
-        expect(screen.getByRole('link', { name: /More About Me/i })).toBeInTheDocument()
+        expect(screen.getByRole('link', { name: /View CV/i })).toBeInTheDocument()
     })
 
     it.each(['/login', '/register', '/dashboard', '/blogs', '/tools'])('removed route %s shows the 404', async (path) => {

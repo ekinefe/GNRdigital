@@ -1,8 +1,9 @@
-// GET /sitemap.xml, built on request (ADR 0009): the fixed pages plus every public post. Drafts and private posts
-// are never in it. If the database cannot be read, the fixed pages are still served.
+// GET /sitemap.xml, built on request (ADR 0009): the fixed pages, one page per project and every public post. Drafts and private posts
+// are never in it. If the database cannot be read, the fixed pages and the built-in projects are still served.
 import { sitemapPosts } from '../../domain/posts/actions.ts';
+import { publicProjects } from '../../domain/projects/actions.ts';
 import { dbOf } from '../../infra/d1.ts';
-import { sitemapPaths } from '../../../src/shared/config/seo.js';
+import { projectPaths, sitemapPaths } from '../../../src/shared/config/seo.js';
 import { features } from '../../../src/shared/config/features.js';
 
 type Context = { request: Request; env: { DB?: unknown } };
@@ -12,6 +13,14 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 async function sitemap({ request, env }: Context): Promise<Response> {
   const base = new URL(request.url).origin;
   const urls: Array<{ path: string; lastmod?: string }> = sitemapPaths.map((path: string) => ({ path }));
+  let projects: string[] = projectPaths;
+  try {
+    const own = await publicProjects(dbOf(env));
+    if (own.managed) projects = own.projects.filter((p) => p.group !== 'tool').map((p) => `/projects/${p.id}`);
+  } catch (error) {
+    console.error('sitemap: could not read projects, serving the built-in ones', error);
+  }
+  urls.push(...projects.map((path) => ({ path })));
   try {
     const db = dbOf(env);
     if (db && features.blog) {
