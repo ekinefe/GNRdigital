@@ -8,7 +8,7 @@ import avatar from '@/assets/AboutMe/avatar.jpg';
 import PageShell from '@/shared/layout/PageShell';
 import PageHeader from '@/shared/layout/PageHeader';
 import SectionHeading from '@/shared/ui/SectionHeading';
-import ProjectEntry from './ProjectEntry';
+import ProjectTile from './ProjectTile';
 import { about, skillGroups } from '@/shared/content/about';
 import { useProjects } from '@/shared/content/useProjects';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
@@ -26,6 +26,14 @@ const PERSON = {
     address: { '@type': 'PostalAddress', addressLocality: profile.location.city, addressCountry: profile.location.country },
     knowsAbout: about.skills.programming,
 };
+
+// One part of the page. On wide screens the heading stands on the left, so the parts are easy to find while scrolling.
+const Part = ({ id, title, children }) => (
+    <section aria-labelledby={`about-${id}`} className="grid gap-x-12 gap-y-8 py-14 border-t border-cyber-border lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <SectionHeading id={`about-${id}`} title={title} className="lg:sticky lg:top-24 lg:self-start" />
+        <div className="min-w-0">{children}</div>
+    </section>
+);
 
 const AboutMe = () => {
     const { aboutProjects } = useProjects();
@@ -82,70 +90,60 @@ const AboutMe = () => {
                     </div>
                 </section>
 
-                {/* Details Section */}
-                <div className="pb-16 space-y-16">
+                <div className="pb-16">
+                    <Part id="summary" title="Professional summary">
+                        <p className="max-w-3xl text-lg leading-relaxed text-cyber-text">{about.summary}</p>
+                    </Part>
 
-                    <div>
-                        <SectionHeading title="Professional summary" />
-                        <p className="max-w-3xl text-base leading-relaxed text-cyber-text">{about.summary}</p>
-                    </div>
-
-                    {/* Skills, grouped and readable */}
-                    <div>
-                        <SectionHeading title="Skills" />
-                        <dl className="divide-y divide-cyber-border/60" aria-label="Skills">
+                    <Part id="skills" title="Skills">
+                        <dl className="space-y-5">
                             {skillGroups.map(({ key, label }) => (
-                                <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 py-3">
-                                    <dt className="text-sm text-white">{label}</dt>
-                                    <dd className="font-mono text-sm text-cyber-text leading-relaxed">{about.skills[key].join(', ')}</dd>
+                                <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 text-base leading-relaxed">
+                                    <dt className="font-bold text-white">{label}</dt>
+                                    <dd className="max-w-3xl text-cyber-text">{about.skills[key].join(', ')}</dd>
                                 </div>
                             ))}
                         </dl>
-                    </div>
+                    </Part>
 
-                    {/* Education and experience: the dates on the left, newest first */}
+                    {/* Education and experience, newest first */}
                     {about.log.map((group) => (
-                        <div key={group.key}>
-                            <SectionHeading title={group.title} />
-                            <ol className="space-y-10">
+                        <Part key={group.key} id={group.key} title={group.title}>
+                            <ol className="space-y-12">
                                 {group.entries.map((entry) => (
-                                    <li key={`${entry.when}-${entry.title}`} className="grid gap-x-10 gap-y-1 md:grid-cols-[16rem_minmax(0,1fr)]">
-                                        <p className="text-sm text-cyber-muted md:pt-1">{entry.when}</p>
-                                        <div className="max-w-3xl">
-                                            <h3 className="text-lg font-bold text-white">{entry.title}</h3>
-                                            {entry.org && <p className="text-cyber-text text-sm">{entry.org}</p>}
-                                            {entry.text && <p className="mt-3 text-cyber-text text-sm leading-relaxed">{entry.text}</p>}
-                                            {entry.points && (
-                                                <ul className="mt-3 space-y-3 text-cyber-text text-sm leading-relaxed">
-                                                    {entry.points.map((point) => <li key={point}>{point}</li>)}
-                                                </ul>
-                                            )}
-                                        </div>
+                                    <li key={`${entry.when}-${entry.title}`} className="max-w-3xl">
+                                        <h3 className="text-xl md:text-2xl font-bold text-white">{entry.title}</h3>
+                                        <p className="mt-1 text-base text-cyber-pink">{entry.org && `${entry.org}, `}{entry.when}</p>
+                                        {entry.text && <p className="mt-4 text-base leading-relaxed text-cyber-text">{entry.text}</p>}
+                                        {entry.points && (
+                                            <ul className="mt-4 list-disc pl-5 space-y-2 text-base leading-relaxed text-cyber-text marker:text-cyber-pink">
+                                                {entry.points.map((point) => <li key={point}>{point}</li>)}
+                                            </ul>
+                                        )}
                                     </li>
                                 ))}
                             </ol>
-                        </div>
+                        </Part>
                     ))}
 
-                    {/* Selected projects */}
-                    <div>
-                        <SectionHeading
-                            title="Selected projects"
-                            action={<Link to="/projects"><CyberButton variant="ghost">Other projects</CyberButton></Link>}
-                        />
-                        <div className="space-y-12">
-                            {aboutProjects.map((project) => <ProjectEntry key={project.id} project={project} points={2} />)}
-                        </div>
-                    </div>
+                    <Part id="certificates" title="Certificates and courses">
+                        <ul className="space-y-3 text-base leading-relaxed text-cyber-text">
+                            {about.certificates.map((c) => (
+                                <li key={c.name}><span className="font-bold text-white">{c.name}</span>, {c.issuer} ({c.when})</li>
+                            ))}
+                        </ul>
+                    </Part>
 
-                    <div>
-                        <SectionHeading title="Certificates and courses" />
-                        <ul className="space-y-3 text-sm text-cyber-text">
-                                {about.certificates.map((c) => (
-                                    <li key={c.name}><span className="text-white">{c.name}</span>, {c.issuer} ({c.when})</li>
-                                ))}
-                            </ul>
-                    </div>
+                    <section aria-labelledby="about-projects" className="py-14 border-t border-cyber-border">
+                        <SectionHeading
+                            id="about-projects"
+                            title="Projects"
+                            action={<Link to="/projects"><CyberButton variant="secondary">All projects</CyberButton></Link>}
+                        />
+                        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                            {aboutProjects.map((project) => <ProjectTile key={project.id} project={project} />)}
+                        </ul>
+                    </section>
                 </div>
         </PageShell>
     );

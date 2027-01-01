@@ -15,13 +15,14 @@ const ProjectCard = ({ project, copy }) => {
             {cover
                 ? <img src={cover} alt="" width="1280" height="720" loading="lazy" className="w-full aspect-video object-cover object-top" />
                 : <p aria-hidden="true" className="aspect-video flex items-center px-6 bg-cyber-border/40 text-lg leading-snug text-cyber-text">{project.points[0]}</p>}
-            <div className="p-6">
+            <div className="flex flex-col flex-1 p-6">
                 <h3 className="text-xl font-bold text-white group-hover:text-cyber-pink transition-colors duration-fast">
                     {/* The link covers the whole card. */}
                     <Link to={`/projects/${project.id}`} tabIndex={copy ? -1 : undefined} className="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyber-cyan">{project.name}</Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-cyber-text">{project.summary}</p>
-                <p className="mt-4 text-sm text-cyber-muted">{project.tech.slice(0, 3).join(', ')}</p>
+                <p className="mt-2 text-base leading-relaxed text-cyber-text">{project.summary}</p>
+                <p className="mt-4 mb-5 text-sm text-cyber-muted">{project.tech.slice(0, 3).join(', ')}</p>
+                <span aria-hidden="true" className="mt-auto text-base font-bold text-cyber-pink">See details</span>
             </div>
         </li>
     );

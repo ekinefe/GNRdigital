@@ -19,7 +19,7 @@ describe('About page', () => {
     })
     it('shows the skills as plain labelled lines built from the data file', () => {
         wrap()
-        const list = screen.getByLabelText('Skills')
+        const list = screen.getByRole('region', { name: 'Skills' })
         for (const { key, label } of skillGroups) {
             expect(list).toHaveTextContent(label)
             for (const skill of about.skills[key]) expect(list).toHaveTextContent(skill)
