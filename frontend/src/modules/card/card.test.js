@@ -113,17 +113,8 @@ describe('card pages', () => {
     it('writes the surname in capitals on both pages', () => {
         expect(displayName('Ekin Efe Gungor')).toBe('Ekin Efe GUNGOR')
         for (const html of [cardPageHtml({ origin, tokens }), sharePageHtml({ origin, tokens })]) {
-            expect(html).toContain(`<span class="sr-only">${displayName()}</span>`)
+            expect(html).toContain(`<h1>${displayName()}</h1>`)
         }
-    })
-
-    it('types the name in with CSS only, and not at all with reduced motion', () => {
-        const html = cardPageHtml({ origin, tokens })
-        const n = displayName().length
-        expect(html).toContain(`animation-duration:${n * 75}ms;animation-timing-function:steps(${n},end)`)
-        expect(html).toMatch(/<span class="type" aria-hidden="true">/)
-        expect(html).toContain('@media (prefers-reduced-motion:reduce){*{transition:none!important}.typed,.cur{animation:none!important}}')
-        expect(html).not.toMatch(/<script/i)
     })
 
     it('the vCard has my name split into family and given names, with CRLF lines', () => {

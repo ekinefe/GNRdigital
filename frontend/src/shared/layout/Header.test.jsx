@@ -67,14 +67,14 @@ describe('Header share', () => {
 })
 
 describe('Header mobile menu style', () => {
-    it('marks the current page with a pink prompt and lists Share last', () => {
+    it('marks the current page in pink and lists Share last', () => {
         render(<MemoryRouter initialEntries={['/contact']}><Header /></MemoryRouter>)
         fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
         const links = [...screen.getByRole('navigation', { name: 'Mobile' }).querySelectorAll('a')]
         const current = links.find((a) => a.getAttribute('href') === '/contact')
         expect(current).toHaveAttribute('aria-current', 'page')
         expect(current.className).toMatch(/text-cyber-pink/)
-        expect(current).toHaveTextContent('>Contact_')
+        expect(current).toHaveTextContent(/^Contact$/)
         expect(links.at(-1)).toHaveAttribute('href', SHARE_PATH)
         expect(links.find((a) => a.getAttribute('href') === '/about')).not.toHaveAttribute('aria-current')
     })

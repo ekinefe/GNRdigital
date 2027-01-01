@@ -19,7 +19,7 @@ describe('Projects page', () => {
         render(<MemoryRouter><Projects /></MemoryRouter>)
         expect(screen.getByText('Brandbook Maker')).toBeInTheDocument()
         expect(screen.getByText('CV Maker')).toBeInTheDocument()
-        expect(screen.getAllByText('COMING SOON').length).toBeGreaterThanOrEqual(2)
+        expect(screen.getAllByText('Coming soon').length).toBeGreaterThanOrEqual(2)
         // a tool with no address yet must not offer a "Live site" link
         const links = screen.queryAllByRole('link', { name: /live site/i })
         for (const a of links) expect(a.getAttribute('href')).toMatch(/^https:/)

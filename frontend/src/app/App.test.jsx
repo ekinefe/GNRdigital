@@ -25,7 +25,7 @@ describe('App Routing System', () => {
         }
 
         // Home content that renders immediately (the typed hero text animates in later).
-        expect(screen.getByRole('link', { name: /View CV/i })).toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'About me' })).toBeInTheDocument()
     })
 
     it.each(['/login', '/register', '/dashboard', '/blogs', '/tools'])('removed route %s shows the 404', async (path) => {
@@ -51,7 +51,7 @@ describe('App Routing System', () => {
     it('loads a lazy route on demand', async () => {
         window.history.pushState({}, '', '/contact')
         render(<App />)
-        expect(await screen.findByRole('heading', { level: 1, name: '/CONTACT' })).toBeInTheDocument()
+        expect(await screen.findByRole('heading', { level: 1, name: 'Contact' })).toBeInTheDocument()
         window.history.pushState({}, '', '/')
     })
 })

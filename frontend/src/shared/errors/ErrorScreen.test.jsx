@@ -2,14 +2,12 @@ import { render, screen, fireEvent, act } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import ErrorScreen from './ErrorScreen'
 
-vi.mock('@/shared/animations/FuzzyText', () => ({ default: ({ children }) => <div>{children}</div> }))
-
 describe('ErrorScreen', () => {
-    it('renders the code, heading, log lines and actions', () => {
-        render(<ErrorScreen code="404" heading="Lost" log={['one', 'two']} actions={<button>Home</button>} />)
+    it('renders the code, heading, text and actions', () => {
+        render(<ErrorScreen code="404" heading="Lost" text="Try the home page." actions={<button>Home</button>} />)
         expect(screen.getByText('404')).toBeInTheDocument()
         expect(screen.getByText('Lost')).toBeInTheDocument()
-        expect(screen.getByText(/one/)).toBeInTheDocument()
+        expect(screen.getByText('Try the home page.')).toBeInTheDocument()
         expect(screen.getByRole('button', { name: 'Home' })).toBeInTheDocument()
     })
 
@@ -17,7 +15,7 @@ describe('ErrorScreen', () => {
         vi.useFakeTimers()
         const onRetry = vi.fn()
         render(<ErrorScreen code="500" heading="x" autoRetry={{ seconds: 3, onRetry }} />)
-        expect(screen.getByRole('status')).toHaveTextContent('3s')
+        expect(screen.getByRole('status')).toHaveTextContent('3 seconds')
         act(() => { vi.advanceTimersByTime(3100) })
         expect(onRetry).toHaveBeenCalledTimes(1)
         vi.useRealTimers()

@@ -6,6 +6,7 @@
 // exists; set `url` and `status: 'live'` when it does (workers.dev now, a subdomain of the portfolio domain later).
 // Public URLs come from shared/config/profile.js, never typed here.
 // Optional per project: url (live site), image + imageAlt (screenshot in public/projects/),
+// cover (the picture on the Home card when it is not the same as image),
 // The long text of a project's own page is in projectDetails.js, not here.
 // logo ({ still, motion }: a small logo; motion is an animated version, shown unless effects are reduced),
 // caseStudy (an internal route), learned (a short "what I learned" line, shown when present),
@@ -47,6 +48,7 @@ export const projects = [
         status: 'live',
         repo: null,
         url: null,
+        cover: '/projects/alloy-home.webp',
         logo: { still: '/projects/alloy.webp', motion: '/projects/alloy-loader.svg' },
         featured: true,
         inAbout: true,
@@ -137,6 +139,7 @@ export const projects = [
         ],
         status: 'live',
         repo: profile.repos.ticketManager,
+        cover: '/projects/ticket-manager-board.webp',
         featured: true,
         inAbout: true,
     },

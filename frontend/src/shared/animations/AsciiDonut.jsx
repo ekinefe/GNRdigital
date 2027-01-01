@@ -6,7 +6,7 @@ import { donutFrame } from './donutFrame';
 // The spinning ASCII donut (a torus lit from one side, drawn with characters of rising brightness).
 // The one moving thing on Home. Decorative: hidden from assistive tech, still under reduced effects
 // (one frame), paused while off screen or in a hidden tab.
-const AsciiDonut = ({ className = '' }) => {
+const AsciiDonut = ({ className = '', size = 'text-[11px]' }) => {
     const pre = useRef(null);
     const [wrap, inView] = useInView();
     const reduced = useReducedEffects();
@@ -32,7 +32,7 @@ const AsciiDonut = ({ className = '' }) => {
 
     return (
         <div ref={wrap} aria-hidden="true" className={className}>
-            <pre ref={pre} data-testid="ascii-donut" className="font-mono text-cyber-pink text-[11px] leading-[1.05] select-none whitespace-pre text-center" />
+            <pre ref={pre} data-testid="ascii-donut" className={`font-mono text-cyber-pink ${size} leading-[1.05] [font-variant-ligatures:none] select-none whitespace-pre text-center`} />
         </div>
     );
 };

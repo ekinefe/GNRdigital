@@ -11,16 +11,13 @@ const ProjectSection = ({ id, title, text = [], points = [], figure }) => (
             {points.length > 0 && (
                 <ul className="max-w-3xl space-y-3">
                     {points.map((point) => (
-                        <li key={point} className="flex gap-3">
-                            <span aria-hidden="true" className="text-cyber-pink">&gt;</span>
-                            <span className="min-w-0">{point}</span>
-                        </li>
+                        <li key={point} className="pl-5 border-l border-cyber-border">{point}</li>
                     ))}
                 </ul>
             )}
             {figure && (
                 <figure className="pt-3">
-                    <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" className="w-full h-auto border border-cyber-border" />
+                    <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" className="w-full h-auto" />
                     <figcaption className="mt-3 text-sm text-cyber-muted">{figure.caption}</figcaption>
                 </figure>
             )}

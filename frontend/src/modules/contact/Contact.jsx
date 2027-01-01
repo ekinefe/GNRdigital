@@ -36,7 +36,7 @@ const Contact = () => {
 
                 <aside aria-labelledby="elsewhere" className="lg:border-l lg:border-cyber-border lg:pl-10 self-start">
                     <h2 id="elsewhere" className="font-mono text-sm text-cyber-muted mb-4">Elsewhere</h2>
-                    <ul className="grid gap-2 font-mono">
+                    <ul className="grid font-mono">
                         {links.map(({ key, label, icon: Icon, detail, href, external, download }) => {
                             const Arrow = external ? ArrowUpRight : ArrowRight;
                             return (
@@ -45,10 +45,10 @@ const Contact = () => {
                                         href={href}
                                         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                         {...(download ? { download: true } : {})}
-                                        className="flex items-center gap-3 min-h-12 px-4 py-3 border border-cyber-border rounded-lg text-cyber-text hover:border-cyber-pink hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+                                        className="flex items-center gap-3 min-h-12 py-3 border-t border-cyber-border text-cyber-text hover:text-cyber-pink transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
                                     >
                                         <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                        <span className="text-sm font-bold uppercase tracking-wider">{label}</span>
+                                        <span className="text-sm font-bold">{label}</span>
                                         <span className="ml-auto text-xs text-cyber-muted text-right [overflow-wrap:anywhere]">{detail}</span>
                                         <Arrow className="w-4 h-4 shrink-0 text-cyber-muted" aria-hidden="true" />
                                     </a>

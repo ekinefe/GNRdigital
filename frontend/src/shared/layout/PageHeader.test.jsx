@@ -3,9 +3,9 @@ import { describe, it, expect } from 'vitest'
 import PageHeader from './PageHeader'
 
 describe('PageHeader', () => {
-    it('gives screen readers the whole "/TITLE" at once while it types in', () => {
+    it('shows the page name as written', () => {
         render(<PageHeader title="Contact" />)
-        expect(screen.getByRole('heading', { level: 1, name: '/CONTACT' })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { level: 1, name: 'Contact' })).toBeInTheDocument()
     })
 
     it('shows the description only when given', () => {

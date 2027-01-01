@@ -37,7 +37,9 @@ The rename away from GNRHUB is done in the UI. Two real URLs still contain the o
 
 ## Design rules
 
-The look is a terminal: a plain near-black background, monospace, one pink accent. These rules keep new work in that look. If a rule and a good idea disagree, change the rule here in the same PR.
+The look is quiet: a plain near-black background, one monospace typeface, one pink accent, and real screenshots. The terminal shows only in the wordmark, in the pink `>` before the name on Home and in the ASCII donut there. These rules keep new work in that look. If a rule and a good idea disagree, change the rule here in the same PR.
+
+**Decoration that says nothing is not used:** status dots and pill badges, fake prompts and paths (`root@...`, `/projects/featured`), `//` and `>` in front of text (except the name on Home), glows and gradient lines, capitals with wide letter-spacing, typed-in headings, a "LIVE" label on everything, rows of big numbers in boxes.
 
 ### Colour
 - Only tokens: Tailwind `cyber-*` classes (`text-cyber-pink`), never a hex in a component. The one file allowed raw colours is `shared/config/tokens.js` (canvas drawing and the accent preview dots); a test enforces it.
@@ -46,19 +48,19 @@ The look is a terminal: a plain near-black background, monospace, one pink accen
 
 ### Type
 - JetBrains Mono everywhere (see Typography above). Sizes come from the Tailwind scale in `typeScale.js`; do not invent pixel sizes except for decorative ASCII.
-- Body line length stays under about 80 characters (`max-w-lg` to `max-w-2xl` on paragraphs). Headings are sentence or terminal style as in `docs/copy.md`; buttons are written in normal case and rendered uppercase by `CyberButton`.
+- Body line length stays under about 80 characters (`max-w-lg` to `max-w-2xl` on paragraphs). Headings, buttons and labels are in sentence case and shown as written.
 
 ### Layout
 - The background is plain near-black (no grid or pattern; the grid was removed). Do not put a box or bordered column around page content; `PageShell` is just a centred container.
 - Width: every page uses `PageShell`, which has one width (`max-w-screen-2xl`, 1536px), the same as the header and footer, so the content always lines up with the logo. Text-heavy content keeps its line length inside it (`max-w-2xl` to `max-w-4xl`), left-aligned. Gutters are `px-4` on phones and `md:px-10` above.
-- Page top: every page except Home starts with `PageHeader` (`shared/layout/PageHeader.jsx`): `/TITLE_` typed in once, an optional one-line description, then one thin rule. Do not write a page `<h1>` by hand.
+- Page top: every page except Home starts with `PageHeader` (`shared/layout/PageHeader.jsx`): the page name and an optional line under it. Do not write a page `<h1>` by hand.
 - A project page (`/projects/:id`) must say more than its card: the card has the summary and two or three points, the page has the story, how it works, decisions, limits and more pictures. The long text lives in `shared/content/projectDetails.js` and never repeats the card (a test checks it). Wide screens put the section heading on the left and the text on the right.
-- Sections inside a page use `SectionHeading` (`shared/ui/SectionHeading.jsx`): `// TITLE` in plain words, an optional path-like line (`/projects/featured`) and an optional action on the right. Section headings do not animate.
+- Sections inside a page use `SectionHeading` (`shared/ui/SectionHeading.jsx`): a title and an optional action on the right.
 - Sections are separated by space and, at most, one thin rule (`border-t border-cyber-border`). Cards (`border border-cyber-border`) are for things that are really separate items such as a project, not for every group of text.
 - Mobile first: no horizontal scroll from 320px up. Long unbroken headings use `[overflow-wrap:anywhere]`.
 
 ### Motion and effects
-- Motion is rare and means something. The Home donut and the small ALLOY logo on its project card (`logo.motion`, with a still version for reduced effects) are the only always-moving things; everything else moves only in answer to the visitor (hover, focus, open, copy).
+- Motion is rare and means something. The Home donut and the small ALLOY logo on its project card (`logo.motion`, with a still version for reduced effects) and the row of selected projects on Home (one card every 3.5 seconds; it waits under the mouse or keyboard focus and has a pause button) are the only things that move by themselves; everything else moves only in answer to the visitor (hover, focus, open, copy).
 - Always go through `shared/config/effects.js`; respect the OS setting and the footer "Reduce effects" switch. Use the duration tokens (`duration-fast`, `-base`, `-slow`). Heavy effects sit in `SceneBoundary` and stop off screen or in a hidden tab. More in `docs/architecture.md` (Motion rules).
 - ASCII art is decorative: `aria-hidden`, never the only place something is said, and limited to the places in `docs/ascii.md` (the Home donut, the 404 and empty states, and two loading patterns that exist only while something loads). The scanline overlay is a visitor choice, off by default.
 
@@ -68,7 +70,7 @@ The look is a terminal: a plain near-black background, monospace, one pink accen
 - Icons are `lucide-react` at `w-4 h-4` inside buttons; an icon alone needs an `aria-label`.
 
 ### Content
-- Plain words, active voice, honest status: a project that is not live says `COMING SOON` or `ON HOLD` and has no link. Errors say what happened and what to do. Personal details and public URLs live once in `shared/config/profile.js` and `brand.js`.
+- Plain words, active voice, honest status: a project that is not live says "Coming soon" or "On hold" (a live one says nothing) and has no link. Errors say what happened and what to do. Personal details and public URLs live once in `shared/config/profile.js` and `brand.js`.
 
 ### Checking a change
 1. `npm run lint && npm run test:unit && npm run build && npm run check:bundle` (bundle budget 220 kB gzip of first-load JS).

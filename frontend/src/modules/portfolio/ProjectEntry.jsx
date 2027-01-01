@@ -4,26 +4,29 @@ import { ExternalLink, BookOpen } from 'lucide-react';
 import { Github } from '@/shared/ui/brandIcons';
 import CyberButton from '@/shared/ui/CyberButton';
 import ProjectLogo from './ProjectLogo';
-import { STATUS, showPrivateRepo } from './projectStatus';
+import { statusNote, showPrivateRepo } from './projectStatus';
 
-// One project block, shared by Projects (detailed) and About (compact). `points` limits how many bullets show.
+// One project, shared by Projects (detailed) and About (compact). `points` limits how many points show.
 const ProjectEntry = ({ project, points = project.points.length, detailed = false }) => {
-    const status = STATUS[project.status] ?? STATUS.soon;
+    const note = statusNote(project);
+    const withImage = detailed && project.image;
     return (
-        <div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-1">
-                <h3 className="text-xl font-bold text-white mb-3 flex flex-wrap items-center gap-2">
-                    <span className="text-cyber-pink">&gt;</span>{' '}
-                    {detailed ? <Link to={`/projects/${project.id}`} className="hover:text-cyber-pink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan">{project.name}</Link> : project.name}
-                    {detailed && <span className={`px-2 py-0.5 border rounded text-xs font-mono ${status.className}`}>{status.label}</span>}
-                </h3>
-                <div className="flex flex-wrap items-center gap-2">
+        <div className="pt-8 border-t border-cyber-border/60">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-x-6 gap-y-2 mb-5">
+                <div className="min-w-0">
+                    <h3 className="text-xl font-bold text-white">
+                        {detailed ? <Link to={`/projects/${project.id}`} className="hover:text-cyber-pink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan">{project.name}</Link> : project.name}
+                    </h3>
+                    {detailed && note && <p className="mt-1 text-sm text-cyber-muted">{note}</p>}
+                    {detailed && <p className="mt-2 max-w-3xl text-cyber-text leading-relaxed">{project.summary}</p>}
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0 -ml-6 sm:ml-0 empty:hidden">
                     {project.repo ? (
                         <a href={project.repo} target="_blank" rel="noreferrer">
-                            <CyberButton variant="ghost" icon={Github}>Source Code</CyberButton>
+                            <CyberButton variant="ghost" icon={Github}>Source code</CyberButton>
                         </a>
                     ) : project.status === 'live' && showPrivateRepo(project) ? (
-                        <span className="text-cyber-muted text-xs font-mono">PRIVATE REPO</span>
+                        <span className="px-6 py-3 text-cyber-muted text-sm">Private repo</span>
                     ) : null}
                     {project.url && (
                         <a href={project.url} target="_blank" rel="noreferrer">
@@ -37,22 +40,19 @@ const ProjectEntry = ({ project, points = project.points.length, detailed = fals
                     )}
                 </div>
             </div>
-            {detailed && <p className="mb-4 max-w-3xl font-mono text-sm text-cyber-text leading-relaxed">{project.summary}</p>}
-            {/* With a screenshot: on wide screens it sits beside the points (about 60/40) instead of spanning the whole card. */}
-            <div className={`border border-cyber-border bg-cyber-black p-5 transition-colors hover:border-cyber-pink/50 ${detailed && project.image ? 'lg:grid lg:grid-cols-[3fr_2fr] lg:gap-6 lg:items-start' : ''} ${detailed && project.logo ? 'flex flex-col sm:flex-row gap-5 items-start' : ''}`}>
+            {/* With a screenshot: on wide screens it sits beside the points (about 60/40) instead of spanning the whole width. */}
+            <div className={`${withImage ? 'lg:grid lg:grid-cols-[3fr_2fr] lg:gap-10 lg:items-start' : ''} ${detailed && project.logo ? 'flex flex-col sm:flex-row gap-6 items-start' : ''}`}>
                 {detailed && project.logo && <ProjectLogo logo={project.logo} />}
-                {detailed && project.image && (
-                    <img src={project.image} alt={project.imageAlt} loading="lazy" width="1280" height="720" className="w-full h-auto border border-cyber-border mb-5 lg:mb-0" />
+                {withImage && (
+                    <img src={project.image} alt={project.imageAlt} loading="lazy" width="1280" height="720" className="w-full h-auto mb-5 lg:mb-0" />
                 )}
-                <ul className="space-y-2 text-cyber-muted font-mono text-sm">
-                    <li><span className="text-cyber-pink">&gt;</span> <span className="text-cyber-cyan font-bold">TECH:</span> {project.tech.join(', ')}</li>
-                    {project.points.slice(0, points).map((point) => (
-                        <li key={point}><span className="text-cyber-pink">&gt;</span> {point}</li>
-                    ))}
-                    {detailed && project.learned && (
-                        <li><span className="text-cyber-pink">&gt;</span> <span className="text-cyber-cyan font-bold">LEARNED:</span> {project.learned}</li>
-                    )}
-                </ul>
+                <div className="text-sm leading-relaxed text-cyber-text">
+                    <ul className="space-y-3 max-w-3xl">
+                        {project.points.slice(0, points).map((point) => <li key={point}>{point}</li>)}
+                        {detailed && project.learned && <li>What I learned: {project.learned}</li>}
+                    </ul>
+                    <p className="mt-4 text-cyber-muted">{project.tech.join(', ')}</p>
+                </div>
             </div>
         </div>
     );
