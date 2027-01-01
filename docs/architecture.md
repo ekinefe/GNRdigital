@@ -47,7 +47,7 @@ One app folder, `frontend/`, holds both the SPA (`src/`) and the backend (`funct
 
 ## Adding a page
 1. A folder in `src/modules/<name>/` (or a file in an existing one) and a lazy route in `app/App.jsx`.
-2. Add it to the nav in `shared/layout/Header.jsx` / `Footer.jsx` and to `shared/config/seo.js` if it should be in the sitemap.
+2. Add it to the nav in `shared/layout/Header.jsx` / `Footer.jsx` and to `shared/config/seo.js` if it should be in the sitemap, and to `shared/config/sharePages.js` if its link should show its own title when shared.
 3. Anything that needs a backend goes in `functions/` and is routed in `functions/worker.ts`; it must be off by default if it can send, write or cost money.
 
 ## Motion rules

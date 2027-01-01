@@ -4,6 +4,7 @@ import { describe, it, expect, vi } from 'vitest'
 import Home from './Home'
 import { profile } from '@/shared/config/profile'
 import { about } from '@/shared/content/about'
+import { featuredProjects } from '@/shared/content/projects'
 
 vi.mock('@/shared/animations/TextType', () => ({ default: ({ text }) => <span>{text}</span> }))
 
@@ -15,6 +16,12 @@ describe('Home hero', () => {
         for (const link of screen.getAllByRole('link', { name: /get in touch/i })) expect(link).toHaveAttribute('href', '/contact')
         expect(screen.getByRole('link', { name: /view projects/i })).toHaveAttribute('href', '/projects')
     })
+    it('says what I do and opens the CV in a new tab', () => {
+        wrap()
+        expect(screen.getAllByText('Junior Full-Stack Developer').length).toBeGreaterThan(0)
+        expect(screen.getByRole('link', { name: /view cv/i })).toHaveAttribute('href', profile.cv)
+        expect(screen.getByRole('link', { name: /view cv/i })).toHaveAttribute('target', '_blank')
+    })
     it('shows availability and the local time of the owner', () => {
         wrap()
         expect(screen.getByText(profile.availability.text.toUpperCase())).toBeInTheDocument()
@@ -24,7 +31,9 @@ describe('Home hero', () => {
         wrap()
         expect(screen.getByText(/PLANNED LOST \(WEB APP\)/)).toBeInTheDocument()
         expect(screen.getByText(/TICKET MANAGER \(WEB APP\)/)).toBeInTheDocument()
-        expect(screen.getByText(/CW KEYER \(HARDWARE\)/)).toBeInTheDocument()
+        expect(screen.getByText(/ALLOY \(WEB APP\)/)).toBeInTheDocument()
+        expect(screen.getByText(/ACCOUNTING VOUCHER TOOL \(TOOL\)/)).toBeInTheDocument()
+        for (const p of featuredProjects) expect(screen.getByRole('link', { name: `How ${p.name} works` })).toHaveAttribute('href', `/projects/${p.id}`)
         expect(screen.queryByText(/GNRHUB/i)).not.toBeInTheDocument()
     })
 })

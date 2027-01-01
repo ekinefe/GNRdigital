@@ -43,6 +43,18 @@ describe('public projects', () => {
   })
 })
 
+describe('projects in the sitemap', () => {
+  it('lists the built-in projects until the owner adds one, then only the public ones of the owner', async () => {
+    const paths = async () => [...(await (await call('/sitemap.xml', { origin: null })).text()).matchAll(/<loc>https:\/\/site\.test(\/projects\/[^<]+)<\/loc>/g)].map((m) => m[1])
+    expect(await paths()).toContain('/projects/alloy')
+    const cookie = await signIn()
+    await create(cookie, { name: 'Shown' })
+    await create(cookie, { name: 'Secret', visible: false })
+    await create(cookie, { name: 'A tool', grp: 'tool' })
+    expect(await paths()).toEqual(['/projects/shown'])
+  })
+})
+
 describe('hiding a project (GNR-159)', () => {
   it('keeps a hidden project out of the public list but in the admin list, and shows it again when switched back', async () => {
     const cookie = await signIn()

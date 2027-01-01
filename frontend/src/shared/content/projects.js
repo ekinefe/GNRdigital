@@ -10,8 +10,9 @@
 // logo ({ still, motion }: a small logo; motion is an animated version, shown unless effects are reduced),
 // caseStudy (an internal route), learned (a short "what I learned" line, shown when present),
 // noRepo: true for something with no repo at all, e.g. the home lab or a local-only project (no "PRIVATE REPO" label).
-import { brand } from '@/shared/config/brand';
-import { profile } from '@/shared/config/profile';
+// Relative imports on purpose: the Worker's sitemap and vite.config.js load this file, and have no '@' alias.
+import { brand } from '../config/brand.js';
+import { profile } from '../config/profile.js';
 
 export const projects = [
     {
@@ -47,7 +48,7 @@ export const projects = [
         repo: null,
         url: null,
         logo: { still: '/projects/alloy.webp', motion: '/projects/alloy-loader.svg' },
-        featured: false,
+        featured: true,
         inAbout: true,
     },
     {
@@ -151,7 +152,7 @@ export const projects = [
         ],
         status: 'live',
         repo: null,
-        featured: false,
+        featured: true,
         inAbout: true,
     },
     {
@@ -166,7 +167,7 @@ export const projects = [
         ],
         status: 'live',
         repo: profile.repos.cwKeyer,
-        featured: true,
+        featured: false,
         inAbout: true,
     },
     {

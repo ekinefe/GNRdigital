@@ -186,6 +186,7 @@ describe('sitemap.xml', () => {
     delete env.DB
     const xml = await (await call('/sitemap.xml', { origin: null })).text()
     expect(xml).toContain('<loc>https://site.test/about</loc>')
+    expect(xml).toContain('<loc>https://site.test/projects/alloy</loc>')
   })
 })
 

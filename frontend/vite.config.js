@@ -2,10 +2,11 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { brand } from './src/shared/config/brand.js'
 import { sitemapXml, robotsTxt } from './src/shared/config/seo.js'
 import { CARD_PATH, SHARE_PATH, VCARD_PATH, cardPageHtml, sharePageHtml, vcard, colourTokens } from './src/modules/card/cardPages.js'
+import { sharePages, shareHtml } from './src/shared/config/sharePages.js'
 import { invalidProfileEnv } from './src/shared/config/profile.js'
 
 // Commit SHA baked in at build time: Cloudflare Pages sets CF_PAGES_COMMIT_SHA, local builds ask git.
@@ -54,6 +55,20 @@ export default defineConfig({
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml() })
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() })
+      },
+    },
+    // One HTML file per page with its own title and picture for shared links (src/shared/config/sharePages.js).
+    // Written after the build, when index.html has its final script tags.
+    {
+      name: 'share-pages',
+      apply: 'build',
+      writeBundle({ dir }) {
+        const html = readFileSync(path.join(dir, 'index.html'), 'utf8')
+        for (const page of sharePages) {
+          const file = path.join(dir, `${page.path.slice(1)}.html`)
+          mkdirSync(path.dirname(file), { recursive: true })
+          writeFileSync(file, shareHtml(html, page))
+        }
       },
     },
     // Static HTML, so the card shows at once without loading the React app. In dev the pages are served from
