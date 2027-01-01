@@ -1,21 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import FuzzyText from '@/shared/animations/FuzzyText';
-import { tokenColor } from '@/shared/config/tokens';
-
-const TONES = {
-    alert: { color: 'alert', border: 'border-cyber-offline', bg: 'bg-cyber-offline/5', glow: 'text-cyber-offline' },
-    pink: { color: 'alert', border: 'border-cyber-pink', bg: 'bg-cyber-pink/5', glow: 'text-cyber-pink' },
-};
 
 // One layout for the error pages (404, 500, later 403).
-//   code           big glitching heading ("404", "500 ERROR")
-//   heading        short bold line under it
-//   log            terminal-style lines shown as the diagnostic report
+//   code           the error number ("404")
+//   heading        what happened, in a few words
+//   text           what to do next, in one or two sentences
 //   actions        buttons/links shown at the bottom
 //   autoRetry      { seconds, onRetry } -> counts down and calls onRetry; any key press, click or
 //                  touch cancels it so it never fires while you are reading or interacting
-export default function ErrorScreen({ code, heading, log = [], actions, tone = 'pink', icon, autoRetry }) {
-    const t = TONES[tone];
+export default function ErrorScreen({ code, heading, text, actions, autoRetry }) {
     const [left, setLeft] = useState(autoRetry ? autoRetry.seconds : null);
 
     useEffect(() => {
@@ -43,32 +35,13 @@ export default function ErrorScreen({ code, heading, log = [], actions, tone = '
     }, [autoRetry]);
 
     return (
-        <main id="main" className="min-h-screen bg-cyber-black text-white flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10 pointer-events-none"
-                style={{ backgroundImage: 'radial-gradient(rgb(var(--cyber-border)) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-
-            <div className="relative z-10 text-center space-y-8 max-w-2xl">
-                {icon && <div className="flex justify-center">{icon}</div>}
-
-                <div className="flex justify-center">
-                    <FuzzyText fontSize="clamp(4rem, 12vw, 9rem)" fontWeight={900} color={tokenColor(t.color)} baseIntensity={0.2} hoverIntensity={0.5} enableHover={true}>
-                        {code}
-                    </FuzzyText>
-                </div>
-
-                <div className={`space-y-3 border-l-2 ${t.border} pl-6 text-left ${t.bg} p-4 rounded-r-lg`}>
-                    <h2 className={`text-xl font-sans ${t.glow} tracking-widest uppercase`}>{heading}</h2>
-                    <p className="text-zinc-400 font-mono text-sm leading-relaxed">
-                        {log.map((line, i) => (<React.Fragment key={i}>&gt; {line}<br /></React.Fragment>))}
-                    </p>
-                    {left !== null && (
-                        <p role="status" className="text-zinc-500 font-mono text-xs">
-                            &gt; Auto-retry in {left}s - press any key to cancel
-                        </p>
-                    )}
-                </div>
-
-                <div className="pt-4 flex flex-wrap gap-4 justify-center">{actions}</div>
+        <main id="main" className="min-h-screen bg-cyber-black text-cyber-text font-mono flex items-center px-4 md:px-10">
+            <div className="w-full max-w-screen-2xl mx-auto">
+                <p className="text-8xl md:text-9xl font-bold tracking-tighter leading-none text-cyber-pink">{code}</p>
+                <h1 className="mt-8 text-3xl md:text-4xl font-bold text-white tracking-tight">{heading}</h1>
+                {text && <p className="mt-4 max-w-2xl leading-relaxed [overflow-wrap:anywhere]">{text}</p>}
+                {left !== null && <p role="status" className="mt-4 text-sm text-cyber-muted">Trying again in {left} seconds. Press any key to stop.</p>}
+                <div className="mt-8 flex flex-wrap gap-4">{actions}</div>
             </div>
         </main>
     );

@@ -1,23 +1,23 @@
 import React from 'react';
-import SectionHeading from '@/shared/ui/SectionHeading';
 import { about } from '@/shared/content/about';
 
-// Numbers from my work, from `about.results`. A "before to after" pair is a measured improvement; a single value is a count.
-const HomeResults = () => (
-    <section aria-labelledby="results-heading" className="py-16 border-t border-cyber-border">
-        <SectionHeading id="results-heading" title="Results so far" path="/work/internship" className="mb-10" />
-        <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-3">
-            {about.results.map(({ before, after, what }) => (
-                <div key={what} className="border-l-2 border-cyber-border pl-5">
-                    <dt className="font-mono text-2xl md:text-3xl font-bold text-white [overflow-wrap:anywhere]">
-                        {before && <><span className="text-cyber-muted line-through decoration-cyber-border">{before}</span><span aria-label=" to " className="text-cyber-pink mx-2">&rarr;</span></>}
-                        {after}
-                    </dt>
-                    <dd className="mt-3 font-mono text-sm text-cyber-muted leading-relaxed max-w-xs">{what}</dd>
-                </div>
-            ))}
-        </dl>
-    </section>
-);
+// The counts from my internship, from `about.results`, said as one sentence.
+const HomeResults = () => {
+    const last = about.results.length - 1;
+    return (
+        <section aria-labelledby="results-heading" className="py-16">
+            <h2 id="results-heading" className="sr-only">Results so far</h2>
+            <p className="max-w-4xl text-2xl md:text-3xl leading-snug text-cyber-muted">
+                At my internship so far:{' '}
+                {about.results.map(({ after, what }, i) => (
+                    <React.Fragment key={what}>
+                        {i > 0 && (i === last ? ' and ' : ', ')}
+                        <span className="text-white">{after} {what}</span>
+                    </React.Fragment>
+                ))}.
+            </p>
+        </section>
+    );
+};
 
 export default HomeResults;

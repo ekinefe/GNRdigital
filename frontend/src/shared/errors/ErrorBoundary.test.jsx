@@ -3,10 +3,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import ErrorBoundary from './ErrorBoundary'
 
-vi.mock('@/shared/animations/FuzzyText', () => ({
-    default: ({ children }) => <div>{children}</div>
-}))
-
 function Boom() {
     throw new Error('render exploded')
 }
@@ -21,8 +17,8 @@ describe('ErrorBoundary', () => {
                 <ErrorBoundary><Boom /></ErrorBoundary>
             </MemoryRouter>
         )
-        expect(screen.getByText(/CRITICAL SYSTEM FAILURE/i)).toBeInTheDocument()
-        expect(screen.getByText(/Initiate Reboot/i)).toBeInTheDocument()
+        expect(screen.getByText(/Something went wrong/)).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'Reload the page' })).toBeInTheDocument()
     })
 
     it('renders children when nothing throws', () => {

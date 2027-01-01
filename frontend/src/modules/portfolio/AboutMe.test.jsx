@@ -1,21 +1,21 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import AboutMe from './AboutMe'
 import { about, skillGroups } from '@/shared/content/about'
 import { profile } from '@/shared/config/profile'
 
 globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} }
-vi.mock('@/shared/animations/TextType', () => ({ default: ({ text }) => <span>{text}</span> }))
 
 const wrap = () => render(<MemoryRouter><AboutMe /></MemoryRouter>)
 
 describe('About page', () => {
-    it('opens the CV (public/cv.pdf) in a new tab next to LinkedIn and GitHub', () => {
+    it('puts the CV (public/cv.pdf, in a new tab) before the other links', () => {
         wrap()
-        const cv = screen.getByRole('link', { name: 'CV' })
+        const cv = screen.getByRole('link', { name: 'View CV' })
         expect(cv).toHaveAttribute('href', profile.cv)
         expect(cv).toHaveAttribute('target', '_blank')
+        expect(cv.compareDocumentPosition(screen.getByRole('link', { name: /email me/i })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     })
     it('shows the skills as plain labelled lines built from the data file', () => {
         wrap()
@@ -30,18 +30,17 @@ describe('About page', () => {
         wrap()
         expect(document.querySelector('img[src^="/projects/"]')).toBeNull()
     })
-    it('explains what the pink and grey dots in the timelines mean, and lists current entries first', () => {
+    it('lists current entries first', () => {
         wrap()
-        expect(screen.getAllByText(/still doing this/).length).toBe(about.log.length)
         for (const group of about.log) {
             const currents = group.entries.map((e) => !!e.current)
             expect(currents).toEqual([...currents].sort((a, b) => Number(b) - Number(a)))
         }
     })
-    it('renders every education and experience entry as a git log', () => {
+    it('renders every education and experience entry under its heading', () => {
         wrap()
         for (const group of about.log) {
-            expect(screen.getByText(`$ git log --oneline ${group.key}`)).toBeInTheDocument()
+            expect(screen.getByRole('heading', { level: 2, name: group.title })).toBeInTheDocument()
             for (const entry of group.entries) expect(screen.getByText(entry.title)).toBeInTheDocument()
         }
     })
@@ -66,7 +65,7 @@ describe('About page', () => {
 
     it('uses the shared page title and section headings', () => {
         wrap()
-        expect(screen.getByRole('heading', { level: 1, name: '/ABOUT' })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument()
         expect(screen.getByRole('heading', { level: 2, name: 'Skills' })).toBeInTheDocument()
         expect(screen.getByRole('heading', { level: 2, name: 'Professional summary' })).toBeInTheDocument()
     })

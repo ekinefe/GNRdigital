@@ -12,12 +12,12 @@ const GROUPS = skillGroups.filter(({ key }) => ['programming', 'web', 'tools'].i
 const SkillsStrip = () => {
     const { projects } = useProjects();
     return (
-        <section aria-labelledby="skills-heading" className="py-16 border-t border-cyber-border">
-            <SectionHeading id="skills-heading" title="What I work with" path="/work/stack" className="mb-10" />
+        <section aria-labelledby="skills-heading" className="py-16">
+            <SectionHeading id="skills-heading" title="What I work with" className="mb-10" />
             <div className="grid gap-10 md:grid-cols-3">
                 {GROUPS.map(({ key, label }) => (
                     <div key={key}>
-                        <h3 className="font-mono text-sm text-cyber-cyan mb-4">{label}</h3>
+                        <h3 className="text-lg font-bold text-white mb-4">{label}</h3>
                         <ul className="space-y-3 font-mono text-sm">
                             {about.skills[key].map((skill) => {
                                 const used = projectsUsing(skill, projects);

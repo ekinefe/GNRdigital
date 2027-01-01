@@ -1,236 +1,47 @@
-import React, { useState, useEffect } from 'react'; import { Link } from 'react-router-dom';
-import { brand } from '@/shared/config/brand';
-import { Terminal, Cpu, Network, Globe, ChevronRight, FileText, Mail, Code } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Mail, User } from 'lucide-react';
 import CyberButton from '@/shared/ui/CyberButton';
-import CyberCard from '@/shared/ui/CyberCard';
-import SectionHeading from '@/shared/ui/SectionHeading';
-import TextType from '@/shared/animations/TextType';
 import PageShell from '@/shared/layout/PageShell';
 import AsciiDonut from '@/shared/animations/AsciiDonut';
+import { about } from '@/shared/content/about';
 import { profile } from '@/shared/config/profile';
 import WarsawClock from './WarsawClock';
+import ProjectSlider from './ProjectSlider';
 import SkillsStrip from './SkillsStrip';
 import HomeResults from './HomeResults';
 import HomeContact from './HomeContact';
 import { useProjects } from '@/shared/content/useProjects';
-import { showPrivateRepo } from './projectStatus';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
-
-// Card icon per project kind
-const KIND_ICON = { Hardware: Cpu, Platform: Network, 'Web app': Globe, CLI: Terminal };
-
-// TextType types one character at a time, so its box grows and pushes the content below it.
-// An invisible copy of the full text sits in the same grid cell and reserves the final size up front.
-const Reserve = ({ text, children }) => (
-    <span className="grid">
-        <span aria-hidden="true" className="invisible col-start-1 row-start-1">{text}</span>
-        <span className="col-start-1 row-start-1">{children}</span>
-    </span>
-);
 
 const Home = () => {
     useDocumentMeta({ description: `Ekin Efe Gungor - CS student and junior full-stack developer in ${profile.location.city}: web apps in React, TypeScript and Laravel, small tools in Python, and embedded C++.${profile.availability.open ? ` ${profile.availability.text}.` : ''}` });
     const { featuredProjects } = useProjects();
-    const [showProfile, setShowProfile] = useState(false);
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setShowProfile(true);
-        }, 1500);
-
-        return () => clearTimeout(timer); // Cleanup on unmount
-    }, []);
     return (
         <PageShell>
-
-                {/* === HERO SECTION === */}
-                <section className="relative pt-4 md:pt-10 pb-10">
-
-                    {/* Decorative Top Line */}
-                    <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyber-border to-transparent" />
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-                        {/* Left: Intro Text */}
-                        <div className="space-y-6">
-                            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1 border border-cyber-active/30 bg-cyber-active/5 rounded-full text-xs font-mono font-bold tracking-widest">
-                                {profile.availability.open && (
-                                    <span className="flex items-center gap-2 text-cyber-active">
-                                        <span aria-hidden="true" className="w-2 h-2 bg-cyber-active rounded-full animate-pulse" />
-                                        {profile.availability.text.toUpperCase()}
-                                    </span>
-                                )}
-                                <span className="text-cyber-muted">{profile.location.city.toUpperCase()}, {profile.location.country} · <WarsawClock /></span>
-                            </div>
-
-                            <div className="space-y-2">
-                                <h1 className="text-4xl sm:text-5xl md:text-7xl font-sans font-bold text-white tracking-tighter leading-tight">
-                                    &gt; <Reserve text="EKIN EFE GUNGOR"><TextType
-                                        text={["EKIN EFE GUNGOR"]}
-                                        typingSpeed={75}
-                                        pauseDuration={1500}
-                                        loop={false}
-                                        showCursor={!showProfile}
-                                        cursorCharacter="_"
-                                        texts={["EKIN EFE GUNGOR"]}
-                                        deletingSpeed={50}
-                                        variableSpeedEnabled={false}
-                                        variableSpeedMin={60}
-                                        variableSpeedMax={120}
-                                        cursorBlinkDuration={0.5}
-                                    /></Reserve>
-                                </h1>
-                                <p className="flex gap-3 text-xl md:text-2xl font-mono text-cyber-muted">
-                                    <span aria-hidden="true">&gt;</span>
-                                    <Reserve text="Junior Full-Stack Developer"><TextType
-                                        text={["Junior Full-Stack Developer"]}
-                                        initialDelay={1000}
-                                        typingSpeed={75}
-                                        pauseDuration={1500}
-                                        loop={false}
-                                        showCursor
-                                        cursorCharacter="_"
-                                        // texts={["Junior Full-Stack Developer"]}
-                                        deletingSpeed={50}
-                                        variableSpeedEnabled={false}
-                                        variableSpeedMin={60}
-                                        variableSpeedMax={120}
-                                        cursorBlinkDuration={0.5}
-                                    /></Reserve>
-                                </p>
-                            </div>
-
-                            <div className="flex flex-wrap gap-4 pt-0">
-                                <Link to="/contact">
-                                    <CyberButton variant="primary" icon={Mail}>Get in touch</CyberButton>
-                                </Link>
-                                <Link to="/projects">
-                                    <CyberButton variant="secondary" icon={Code}>View projects</CyberButton>
-                                </Link>
-                                <a href={profile.cv} target="_blank" rel="noopener noreferrer">
-                                    <CyberButton variant="secondary" icon={FileText}>View CV</CyberButton>
-                                </a>
-                            </div>
-
-                            <p className="text-lg text-cyber-text/80 max-w-lg leading-relaxed font-sans">
-                                I build web apps with Laravel, React and TypeScript, and small tools that remove manual steps. I am a web developer intern and a final-year Computer Science student (AI and Data Science), looking for a team to learn from and ship with.
-                            </p>
-
-                        </div>
-
-
-
-                        {/* Right: The "Terminal" Bio */}
-                        <div className="relative group space-y-4">
-                            <AsciiDonut className="hidden lg:block" />
-                            {/* <div className="absolute -inset-1 bg-gradient-to-r from-cyber-pink to-cyber-cyan opacity-20 blur transition duration-1000 group-hover:opacity-40" /> */}
-                            <div className="relative bg-cyber-black border border-cyber-border rounded-lg p-6 font-mono text-sm shadow-2xl min-h-[200px]">
-
-                                {/* Terminal Header */}
-                                {/* <div className="flex items-center justify-between mb-4 border-b border-cyber-border pb-2">
-                                    <span className="text-cyber-muted text-xs">{brand.prompt}</span>
-
-                                </div> */}
-
-                                {/* Terminal Content */}
-                                <div className="space-y-2 overflow-x-auto">
-                                    {/* Command Line */}
-                                    <div className="flex gap-2">
-                                        <span className="text-cyber-pink">{brand.prompt}#</span>
-                                        <span className="text-white">
-                                            <TextType
-                                                text={["./profile.sh"]}
-                                                typingSpeed={75}
-                                                loop={false}
-                                                showCursor={!showProfile} // Hide cursor when "Done"
-                                                cursorCharacter="_"
-                                            />
-                                        </span>
-                                    </div>
-
-                                    {/* The Output (Controlled by Timer) */}
-                                    {showProfile && (
-                                        <div className="animate-in fade-in duration-500">
-                                            {/* <div className="text-cyber-muted pl-4 mb-4">
-                                                &gt; Loading kernel modules... <span className="text-cyber-success">[OK]</span><br />
-                                                &gt; Initializing user profile... <span className="text-cyber-success">[OK]</span>
-                                            </div> */}
-
-                                            <div className="pl-4 space-y-2 text-cyber-text delay-1000 border-l-2 border-cyber-border ml-2">
-                                                <p><span className="text-cyber-cyan font-bold">CURRENT_ROLE:</span> Web developer intern, CS student (Uniwersytet VIZJA)</p>
-                                                <p><span className="text-cyber-cyan font-bold">FOCUS:</span> Web apps, Cloudflare, embedded C++</p>
-                                                <p><span className="text-cyber-cyan font-bold">LANGUAGES:</span> TypeScript, PHP, Python, C/C++</p>
-                                                <p><span className="text-cyber-cyan font-bold">LOCATION:</span> Warsaw, Poland</p>
-                                                {/* <p><span className="text-cyber-cyan font-bold">UPTIME:</span> 3+ Years Experience</p> */}
-                                            </div>
-                                            <br />
-                                            {/* New Prompt Line */}
-                                            <div className="flex gap-2">
-                                                <span className="text-cyber-pink">{brand.prompt}#</span>
-                                                <span className="text-white">
-                                                    <TextType
-                                                        text={[""]}
-                                                        typingSpeed={75}
-                                                        loop={true}
-                                                        showCursor // Hide cursor when "Done"
-                                                        cursorCharacter="_"
-                                                        cursorBlinkDuration={0.5}
-                                                    />
-                                                </span>
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
+            <section className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-12 items-center pt-16 md:pt-24 pb-12">
+                <div>
+                    <h1 className="flex gap-[0.4em] text-5xl md:text-6xl xl:text-7xl font-bold text-white tracking-tighter leading-none"><span aria-hidden="true" className="text-cyber-pink">&gt;</span><span>{about.name}</span></h1>
+                    <p className="mt-5 text-xl md:text-2xl text-white">Junior full-stack developer</p>
+                    <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-cyber-text">
+                        I build web apps with Laravel, React and TypeScript, and small tools that remove manual steps. I am a web developer intern and a final-year Computer Science student (AI and Data Science), looking for a team to learn from and ship with.
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <Link to="/contact"><CyberButton variant="primary" icon={Mail}>Get in touch</CyberButton></Link>
+                        <Link to="/about"><CyberButton variant="secondary" icon={User}>About me</CyberButton></Link>
+                        <Link to="/projects"><CyberButton variant="ghost">All projects</CyberButton></Link>
                     </div>
-                </section>
+                    <p className="mt-8 text-sm text-cyber-muted">
+                        {profile.availability.open && `${profile.availability.text}. `}I live in {profile.location.city}, {profile.location.countryName}, where it is now <WarsawClock />.
+                    </p>
+                </div>
+                <AsciiDonut className="hidden lg:block" size="text-[12px] xl:text-[15px] 2xl:text-[17px]" />
+            </section>
 
-                {/* === FEATURED PROJECTS SECTION === */}
-                <section aria-labelledby="featured-heading" className="py-16 border-t border-cyber-border">
-                    <div>
-
-                        <SectionHeading
-                            id="featured-heading"
-                            title="Selected projects"
-                            path="/projects/featured"
-                            action={
-                                <Link to="/projects" className="flex items-center gap-2 text-cyber-pink hover:text-white transition-colors font-mono text-sm">
-                                    VIEW ALL PROJECTS <ChevronRight className="w-4 h-4" />
-                                </Link>
-                            }
-                        />
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                            {featuredProjects.map((project) => (
-                                <CyberCard key={project.id} title={`${project.name.replace(/ \(.*\)$/, '').toUpperCase()} (${project.kind.toUpperCase()})`} className="h-full">
-                                    <div className="mb-4 text-cyber-cyan">
-                                        {React.createElement(KIND_ICON[project.kind] ?? Terminal, { className: 'w-8 h-8 mb-2' })}
-                                    </div>
-                                    <p className="text-sm text-cyber-text mb-4 min-h-[40px]">{project.summary}</p>
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        {project.tech.slice(0, 2).map((t) => (
-                                            <span key={t} className="px-2 py-1 bg-cyber-panel border border-cyber-border text-xs font-mono rounded text-cyber-muted">{t}</span>
-                                        ))}
-                                    </div>
-                                    <div className="flex flex-wrap items-center gap-x-6 text-xs font-mono">
-                                        <Link to={`/projects/${project.id}`} aria-label={`How ${project.name} works`} className="inline-flex items-center min-h-10 text-cyber-pink hover:underline">
-                                            HOW_IT_WORKS &gt;&gt;
-                                        </Link>
-                                        {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 text-cyber-muted hover:text-cyber-pink">LIVE_SITE</a>}
-                                        {project.repo ? (
-                                            <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 text-cyber-muted hover:text-cyber-pink">SOURCE_CODE</a>
-                                        ) : showPrivateRepo(project) ? <span className="text-cyber-muted">PRIVATE REPO</span> : null}
-                                    </div>
-                                </CyberCard>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                <HomeResults />
-                <SkillsStrip />
-                <HomeContact />
+            {featuredProjects.length > 0 && <ProjectSlider projects={featuredProjects} />}
+            <HomeResults />
+            <SkillsStrip />
+            <HomeContact />
         </PageShell>
     );
 };

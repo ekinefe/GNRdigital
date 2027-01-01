@@ -40,54 +40,42 @@ const AboutMe = () => {
                     <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
                         {/* Left: Avatar with Pink Border */}
                         <div className="w-56 h-56 flex-shrink-0 bg-cyber-black flex items-center justify-center overflow-hidden">
-                            <img src={avatar} alt="Ekin Efe Gungor" className="w-full h-full object-cover grayscale-[30%] contrast-125 hover:grayscale-0 transition-all duration-500" />
+                            <img src={avatar} alt="Ekin Efe Gungor" className="w-full h-full object-cover " />
                         </div>
 
                         {/* Right: Info */}
                         <div className="flex-1 min-w-0 space-y-6">
                             <div>
-                                <h2 className="text-3xl sm:text-4xl md:text-5xl font-mono font-bold text-white uppercase tracking-wider mb-4 [overflow-wrap:anywhere]">
+                                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-3 [overflow-wrap:anywhere]">
                                     {about.name}
                                 </h2>
-                                <div className="text font-mono text-lg flex flex-wrap items-center gap-2">
-                                    <span className="text-cyber-pink">&gt;</span>
-                                    <span>{about.role.split(' | ').map((part, i) => (
-                                        <React.Fragment key={part}>{i > 0 && <span className="text-cyber-pink mx-2">|</span>}{part}</React.Fragment>
-                                    ))}</span>
-                                </div>
+                                <p className="text-lg text-white">{about.role.split(' | ').join(', ')}</p>
                             </div>
 
-                            <p className="font-mono text-cyber-muted text-sm md:text-base leading-relaxed max-w-2xl">
+                            <p className="text-cyber-text text-base leading-relaxed max-w-2xl">
                                 {about.intro}
                             </p>
-                            <p className="font-mono text-cyber-muted text-sm leading-relaxed max-w-2xl" data-testid="name-story">
+                            <p className="text-cyber-text text-base leading-relaxed max-w-2xl" data-testid="name-story">
                                 {about.nameStory}
                             </p>
 
-                            {/* Separators */}
-                            <div className="font-mono text-[10px] sm:text-xs flex flex-wrap items-center gap-x-6 gap-y-3 uppercase pt-2 pb-2">
-                                <span className="text-cyber-muted font-bold tracking-widest">{profile.location.city}-{profile.location.country}</span>
-                                {Object.entries(about.languages).map(([lang, level]) => (
-                                    <React.Fragment key={lang}>
-                                        <span className="text-cyber-muted/40">|</span>
-                                        <span className="text-cyber-muted font-bold tracking-widest">{lang} ({level})</span>
-                                    </React.Fragment>
-                                ))}
-                            </div>
+                            <p className="text-sm text-cyber-muted">
+                                {profile.location.city}, {profile.location.countryName}. {Object.entries(about.languages).map(([lang, level]) => `${lang} (${level})`).join(', ')}.
+                            </p>
 
                             {/* Actions */}
                             <div className="flex flex-wrap gap-2 pt-2">
+                                <a href={profile.cv} target="_blank" rel="noreferrer">
+                                    <CyberButton variant="primary" icon={FileText}>View CV</CyberButton>
+                                </a>
                                 <a href={`mailto:${profile.email}`}>
-                                    <CyberButton variant="secondary" icon={Mail}>Email me</CyberButton>
+                                    <CyberButton variant="ghost" icon={Mail}>Email me</CyberButton>
                                 </a>
                                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                                     <CyberButton variant="ghost" icon={Linkedin}>LinkedIn</CyberButton>
                                 </a>
                                 <a href={profile.github} target="_blank" rel="noreferrer">
                                     <CyberButton variant="ghost" icon={Github}>GitHub</CyberButton>
-                                </a>
-                                <a href={profile.cv} target="_blank" rel="noreferrer">
-                                    <CyberButton variant="ghost" icon={FileText}>CV</CyberButton>
                                 </a>
                             </div>
                         </div>
@@ -98,49 +86,41 @@ const AboutMe = () => {
                 <div className="pb-16 space-y-16">
 
                     <div>
-                        <SectionHeading title="Professional summary" path="/about/summary" />
-                        <div className="border border-cyber-border bg-cyber-black p-4">
-                            <p className="font-mono text-cyber-muted text-sm md:text-base leading-relaxed">{about.summary}</p>
-                        </div>
+                        <SectionHeading title="Professional summary" />
+                        <p className="max-w-3xl text-base leading-relaxed text-cyber-text">{about.summary}</p>
                     </div>
 
                     {/* Skills, grouped and readable */}
                     <div>
-                        <SectionHeading title="Skills" path="/about/skills" />
-                        <dl className="border border-cyber-border bg-cyber-black divide-y divide-cyber-border/60" aria-label="Skills">
+                        <SectionHeading title="Skills" />
+                        <dl className="divide-y divide-cyber-border/60" aria-label="Skills">
                             {skillGroups.map(({ key, label }) => (
-                                <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 px-5 py-4">
-                                    <dt className="font-mono text-sm text-cyber-cyan">{label}</dt>
+                                <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 py-3">
+                                    <dt className="text-sm text-white">{label}</dt>
                                     <dd className="font-mono text-sm text-cyber-text leading-relaxed">{about.skills[key].join(', ')}</dd>
                                 </div>
                             ))}
                         </dl>
                     </div>
 
-                    {/* Education and experience as git logs */}
+                    {/* Education and experience: the dates on the left, newest first */}
                     {about.log.map((group) => (
                         <div key={group.key}>
-                            <SectionHeading title={group.title.replace(/_/g, ' ').toLowerCase()} path={`$ git log --oneline ${group.key}`} className="mb-2" />
-                            <p className="font-mono text-xs text-cyber-muted mb-6" aria-hidden="true">
-                                <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-cyber-pink align-middle mr-1" /> still doing this
-                                <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-cyber-border align-middle ml-4 mr-1" /> finished
-                            </p>
-                            <ol className="space-y-8 border-l-2 border-cyber-border pl-6 relative">
+                            <SectionHeading title={group.title} />
+                            <ol className="space-y-10">
                                 {group.entries.map((entry) => (
-                                    <li key={`${entry.when}-${entry.title}`} className="relative">
-                                        <span
-                                            aria-hidden="true"
-                                            className={`absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-cyber-black border-2 ${entry.current ? 'border-cyber-pink' : 'border-cyber-border'}`}
-                                        />
-                                        <div className="text-cyber-muted text-xs font-mono mb-1">{entry.when}</div>
-                                        <h3 className="text-lg font-bold text-white">{entry.title}</h3>
-                                        {entry.org && <p className="text-cyber-cyan text-sm mb-2">{entry.org}</p>}
-                                        {entry.text && <p className="text-cyber-text/70 text-sm">{entry.text}</p>}
-                                        {entry.points && (
-                                            <ul className="text-cyber-text/70 text-sm">
-                                                {entry.points.map((point) => <li key={point}>&gt; {point}</li>)}
-                                            </ul>
-                                        )}
+                                    <li key={`${entry.when}-${entry.title}`} className="grid gap-x-10 gap-y-1 md:grid-cols-[16rem_minmax(0,1fr)]">
+                                        <p className="text-sm text-cyber-muted md:pt-1">{entry.when}</p>
+                                        <div className="max-w-3xl">
+                                            <h3 className="text-lg font-bold text-white">{entry.title}</h3>
+                                            {entry.org && <p className="text-cyber-text text-sm">{entry.org}</p>}
+                                            {entry.text && <p className="mt-3 text-cyber-text text-sm leading-relaxed">{entry.text}</p>}
+                                            {entry.points && (
+                                                <ul className="mt-3 space-y-3 text-cyber-text text-sm leading-relaxed">
+                                                    {entry.points.map((point) => <li key={point}>{point}</li>)}
+                                                </ul>
+                                            )}
+                                        </div>
                                     </li>
                                 ))}
                             </ol>
@@ -151,23 +131,20 @@ const AboutMe = () => {
                     <div>
                         <SectionHeading
                             title="Selected projects"
-                            path="/about/projects"
                             action={<Link to="/projects"><CyberButton variant="ghost">Other projects</CyberButton></Link>}
                         />
-                        <div className="space-y-8">
+                        <div className="space-y-12">
                             {aboutProjects.map((project) => <ProjectEntry key={project.id} project={project} points={2} />)}
                         </div>
                     </div>
 
                     <div>
-                        <SectionHeading title="Certificates and courses" path="/about/certificates" />
-                        <div className="border border-cyber-border bg-cyber-black p-5 transition-colors hover:border-cyber-pink/50">
-                            <ul className="space-y-2 text-cyber-muted font-mono text-sm">
+                        <SectionHeading title="Certificates and courses" />
+                        <ul className="space-y-3 text-sm text-cyber-text">
                                 {about.certificates.map((c) => (
-                                    <li key={c.name}><span className="text-cyber-pink">&gt;</span> <span className="text-cyber-cyan font-bold">{c.name}</span> {c.issuer} ({c.when})</li>
+                                    <li key={c.name}><span className="text-white">{c.name}</span>, {c.issuer} ({c.when})</li>
                                 ))}
                             </ul>
-                        </div>
                     </div>
                 </div>
         </PageShell>

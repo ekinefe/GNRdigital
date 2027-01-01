@@ -28,12 +28,11 @@ const DesignSystem = () => {
             <div className="max-w-6xl w-full min-h-screen p-8 relative">
 
                 {/* Optional: Top Border Line for extra style */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-pink to-cyber-cyan" />
 
                 <header className="space-y-4 mb-12 border-b border-cyber-border pb-8">
                     <div className="flex items-center gap-3 text-cyber-pink mb-2">
                         <Layout className="w-6 h-6" />
-                        <span className="font-mono text-sm tracking-widest">SYSTEM_UI // V2.0</span>
+                        <span className="font-mono text-sm tracking-widest">Design system</span>
                     </div>
                     <h1 className="text-5xl font-sans font-bold text-white tracking-tighter">
                         DESIGN PROTOCOLS
@@ -101,7 +100,7 @@ const DesignSystem = () => {
 
                         {/* Terminal Look Demo */}
                         <div className="mt-8">
-                            <p className="font-mono text-xs text-cyber-muted mb-2 uppercase tracking-widest">
+                            <p className="font-mono text-xs text-cyber-muted mb-2">
                                 // SYSTEM_LOGS (TRY SELECTING THIS TEXT)
                             </p>
                             <div className="bg-black border border-cyber-border rounded-md p-4 font-mono text-sm relative group">
@@ -153,7 +152,7 @@ const DesignSystem = () => {
                         02c // PAGE AND SECTION HEADINGS
                     </h2>
                     <p className="font-mono text-sm text-cyber-muted mb-6">Every page starts with PageHeader (/TITLE_ typed in once); sections inside use SectionHeading.</p>
-                    <SectionHeading title="Section heading" path="/path/under/it" action={<CyberButton variant="ghost">Action</CyberButton>} />
+                    <SectionHeading title="Section heading" action={<CyberButton variant="ghost">Action</CyberButton>} />
                 </section>
 
                 {/* Section: Cards */}
@@ -175,7 +174,7 @@ const DesignSystem = () => {
                         <CyberCard title="Security Status">
                             <p className="text-sm text-cyber-muted">Connection encrypted via TLS 1.3.</p>
                             <div className="mt-4 flex items-center gap-2">
-                                <span className="w-2 h-2 bg-cyber-active rounded-full animate-pulse" />
+                                <span className="w-2 h-2 bg-cyber-active rounded-full" />
                                 <span className="text-xs font-bold text-cyber-active">SECURE CONNECTION</span>
                             </div>
                         </CyberCard>
@@ -202,7 +201,7 @@ function DecryptDemo() {
     const [typed, setTyped] = React.useState('');
     return (
         <div className="mb-8 space-y-3">
-            <h3 className="font-mono text-sm text-cyber-muted uppercase tracking-wider">Decrypt (replays when replayKey changes)</h3>
+            <h3 className="font-mono text-sm text-cyber-muted">Decrypt (replays when replayKey changes)</h3>
             <p className="font-mono text-xs text-cyber-muted">Props: text, replayKey (default text), tone (info | success | alert | pink | muted), as, className. Key counters by count, not by query. Screen readers get plain text; reduced motion disables the effect.</p>
             <div className="flex flex-wrap items-center gap-4 font-mono text-sm">
                 <Decrypt text={`Found ${count} results`} replayKey={count} />
