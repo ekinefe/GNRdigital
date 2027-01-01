@@ -21,7 +21,7 @@ const Home = () => {
         <PageShell>
             <section className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-12 items-center pt-16 md:pt-24 pb-12">
                 <div>
-                    <h1 className="text-5xl md:text-6xl xl:text-7xl font-bold text-white tracking-tighter leading-none">{about.name}</h1>
+                    <h1 className="flex gap-[0.4em] text-5xl md:text-6xl xl:text-7xl font-bold text-white tracking-tighter leading-none"><span aria-hidden="true" className="text-cyber-pink">&gt;</span><span>{about.name}</span></h1>
                     <p className="mt-5 text-xl md:text-2xl text-white">Junior full-stack developer</p>
                     <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-cyber-text">
                         I build web apps with Laravel, React and TypeScript, and small tools that remove manual steps. I am a web developer intern and a final-year Computer Science student (AI and Data Science), looking for a team to learn from and ship with.

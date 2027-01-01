@@ -37,9 +37,9 @@ The rename away from GNRHUB is done in the UI. Two real URLs still contain the o
 
 ## Design rules
 
-The look is quiet: a plain near-black background, one monospace typeface, one pink accent, and real screenshots. The terminal shows only in the wordmark and in the ASCII donut on Home. These rules keep new work in that look. If a rule and a good idea disagree, change the rule here in the same PR.
+The look is quiet: a plain near-black background, one monospace typeface, one pink accent, and real screenshots. The terminal shows only in the wordmark, in the pink `>` before the name on Home and in the ASCII donut there. These rules keep new work in that look. If a rule and a good idea disagree, change the rule here in the same PR.
 
-**Decoration that says nothing is not used:** status dots and pill badges, fake prompts and paths (`root@...`, `/projects/featured`), `//` and `>` in front of text, glows and gradient lines, capitals with wide letter-spacing, typed-in headings, a "LIVE" label on everything, rows of big numbers in boxes.
+**Decoration that says nothing is not used:** status dots and pill badges, fake prompts and paths (`root@...`, `/projects/featured`), `//` and `>` in front of text (except the name on Home), glows and gradient lines, capitals with wide letter-spacing, typed-in headings, a "LIVE" label on everything, rows of big numbers in boxes.
 
 ### Colour
 - Only tokens: Tailwind `cyber-*` classes (`text-cyber-pink`), never a hex in a component. The one file allowed raw colours is `shared/config/tokens.js` (canvas drawing and the accent preview dots); a test enforces it.

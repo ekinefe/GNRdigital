@@ -14,6 +14,11 @@ describe('Home hero', () => {
         for (const link of screen.getAllByRole('link', { name: /get in touch/i })) expect(link).toHaveAttribute('href', '/contact')
         expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects')
     })
+    it('puts the pink ">" before my name, for the eye only', () => {
+        wrap()
+        const name = screen.getByRole('heading', { level: 1, name: about.name })
+        expect(name).toHaveTextContent(`>${about.name}`)
+    })
     it('says what I do and links to the About page', () => {
         wrap()
         expect(screen.getByText('Junior full-stack developer')).toBeInTheDocument()
