@@ -3,24 +3,37 @@ import PageShell from '@/shared/layout/PageShell';
 import PageHeader from '@/shared/layout/PageHeader';
 import SectionHeading from '@/shared/ui/SectionHeading';
 import ProjectEntry from './ProjectEntry';
+import ProjectRow from './ProjectRow';
 import { experiments } from '@/shared/content/projects';
 import { useProjects } from '@/shared/content/useProjects';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
 
 const AboutMe = () => {
-    const { projects, toolProjects } = useProjects();
-    useDocumentMeta({ title: 'Projects', description: 'Selected projects: repos, status and the tech behind them.' });
+    const { projects, toolProjects, featuredProjects } = useProjects();
+    const others = projects.filter((p) => !p.featured);
+    useDocumentMeta({ title: 'Projects', description: 'Things I have built: what they do, where they stand and the tech behind them.' });
     return (
         <PageShell>
                 <PageHeader title="Portfolio" description="Things I have built: what they do, where they stand and the tech behind them." />
 
                 <div className="space-y-16 pb-24">
-                    <section aria-labelledby="projects-all">
-                        <SectionHeading id="projects-all" title="Projects" path="/projects/all" />
-                        <div className="space-y-8">
-                            {projects.map((project) => <ProjectEntry key={project.id} project={project} detailed />)}
-                        </div>
-                    </section>
+                    {featuredProjects.length > 0 && (
+                        <section aria-labelledby="projects-selected">
+                            <SectionHeading id="projects-selected" title="Selected projects" path="/projects/selected" />
+                            <div className="space-y-8">
+                                {featuredProjects.map((project) => <ProjectEntry key={project.id} project={project} detailed />)}
+                            </div>
+                        </section>
+                    )}
+
+                    {others.length > 0 && (
+                        <section aria-labelledby="projects-more">
+                            <SectionHeading id="projects-more" title="More projects" path="/projects/more" />
+                            <ul className="grid gap-x-12 lg:grid-cols-2">
+                                {others.map((project) => <ProjectRow key={project.id} project={project} />)}
+                            </ul>
+                        </section>
+                    )}
 
                     {/* Tools that are their own projects */}
                     <section aria-labelledby="projects-tools">
