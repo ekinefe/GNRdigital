@@ -18,14 +18,14 @@ const SkillsStrip = () => {
                 {GROUPS.map(({ key, label }) => (
                     <div key={key}>
                         <h3 className="text-lg font-bold text-white mb-4">{label}</h3>
-                        <ul className="space-y-3 font-mono text-sm">
+                        <ul className="space-y-3 font-mono text-base">
                             {about.skills[key].map((skill) => {
                                 const used = projectsUsing(skill, projects);
                                 return (
                                     <li key={skill}>
                                         <span className="text-cyber-text">{skill}</span>
                                         {used.length > 0 && (
-                                            <Link to="/projects" className="block text-xs text-cyber-muted hover:text-cyber-pink transition-colors">
+                                            <Link to="/projects" className="block text-sm text-cyber-muted hover:text-cyber-pink transition-colors">
                                                 used in {used.join(', ')}
                                             </Link>
                                         )}

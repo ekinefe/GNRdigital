@@ -12,7 +12,8 @@ describe('Projects page', () => {
         render(<MemoryRouter><Projects /></MemoryRouter>)
         const order = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)].map((p) => `/projects/${p.id}`)
         const links = screen.getAllByRole('link').map((a) => a.getAttribute('href')).filter((h) => order.includes(h))
-        expect(links).toEqual(order)
+        expect([...new Set(links)]).toEqual(order)
+        for (const p of projects.filter((x) => x.featured)) expect(screen.getByRole('link', { name: `See details of ${p.name}` })).toHaveAttribute('href', `/projects/${p.id}`)
     })
 
     it('lists the separate tools with their status and no dead links', () => {
