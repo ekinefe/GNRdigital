@@ -68,5 +68,8 @@ To compare this setup with Better Auth, see ADR 0010.
 ## Contact messages
 `/admin/messages` lists what the contact form stored, newest first, with an unread count. The Privacy page promises that messages and reports are deleted within 6 months; nothing does this automatically, so delete old ones here and in `/admin/feedback`. Open one to read it (it is marked read), reply with a mailto link, mark it unread, or delete it (asks first). Messages are shown as plain text. The form itself is `POST /api/contact`: same-site only, validated, 3 messages per hour per client and 30 per hour overall, a hidden trap field for bots, and it answers 503 ("email me instead") if the database is missing, never silently losing a message.
 
+## Mailing list
+`/admin/mailing-list` (menu: Mailing list) shows who ticked the optional box on the contact form, the sentence they agreed to and until when (GNR-198). Remove a person who asks to stop. The site sends no email itself. The sentence lives in `shared/config/mailConsent.js`; only those exact words are stored as consent. Needs migration `0011`: apply it **before** the release, because without the table a ticked box is not recorded (the message still is).
+
 ## The screen
 `/admin` (not linked anywhere, not in the sitemap, `noindex`) shows the sign-in form, then the admin shell. Plain `npm run dev` has no API behind it, so there you only see the form and sign-in cannot succeed; to try the whole thing run `npm run dev:worker` (builds first) and open http://localhost:8787/admin.

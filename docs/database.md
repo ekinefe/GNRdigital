@@ -17,6 +17,7 @@ The binding has no `database_id` on purpose. The first `npx wrangler deploy` cre
 - `login_attempts`: failed admin sign-ins per 15-minute window (keyed hash of the client, or `*` for all). Added in `0001`.
 - `admin_totp`: the newest two-factor step accepted, one row, so a code cannot be used twice. Added in `0004`.
 - `contact_messages`: what the contact form stores (name, email, subject, message, time, read time). Added in `0002`. Read and deleted in the admin panel.
+- `mail_consents`: people who ticked the optional "you may email me" box on the contact form (email once, name, the sentence agreed to, time). Rows older than 12 months are deleted when the list is read or added to. Added in `0011` (GNR-198).
 - `contact_hits`: messages sent per hour by a keyed hash of the client (or `*` for everyone), to stop spam. Added in `0002`.
 - `posts`: blog posts (slug, title, summary, Markdown body, comma-separated tags, status draft / private / public, dates; `published_at` is set the first time a post becomes public). Added in `0003`.
 - `redirects`: short links `/r/<slug>` (slug, target https address or site path, permanent 0/1, a visit counter). Added in `0007` (GNR-147).

@@ -3,10 +3,12 @@ import { Send } from 'lucide-react';
 import CyberButton from '@/shared/ui/CyberButton';
 import Input from '@/shared/ui/Input';
 import Textarea from '@/shared/ui/Textarea';
+import Checkbox from '@/shared/ui/Checkbox';
 import DataNote from '@/shared/ui/DataNote';
+import { MAIL_CONSENT } from '@/shared/config/mailConsent';
 import { profile } from '@/shared/config/profile';
 
-const EMPTY = { name: '', email: '', subject: '', message: '', website: '' };
+const EMPTY = { name: '', email: '', subject: '', message: '', website: '', later: false };
 
 function failureMessage(status, retryAfter) {
     if (status === 429) return `You sent several messages recently. Please try again in ${Math.max(1, Math.ceil(retryAfter / 60))} minutes, or email me.`;
@@ -35,7 +37,7 @@ const ContactForm = () => {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(values),
+                body: JSON.stringify({ ...values, later: values.later ? MAIL_CONSENT : undefined }),
             });
             if (res.ok) { setValues(EMPTY); setState('sent'); return; }
             let data = null;
@@ -63,14 +65,20 @@ const ContactForm = () => {
             <h2 id="contact-form-title" className="font-mono text-sm text-cyber-muted">Or write to me here</h2>
             <div className="grid gap-5 sm:grid-cols-2">
                 <Input label="Name" name="name" autoComplete="name" value={values.name} onChange={set('name')} error={errors.name} required maxLength={100} />
-                <Input label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={set('email')} error={errors.email} hint="Only used to reply to you." required maxLength={200} />
+                <Input label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={set('email')} error={errors.email} hint="Used to reply to you." required maxLength={200} />
             </div>
             <Input label="Subject" name="subject" value={values.subject} onChange={set('subject')} error={errors.subject} maxLength={150} />
             <Textarea label="Message" name="message" rows={6} value={values.message} onChange={set('message')} error={errors.message} required maxLength={5000} />
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                 <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} /></label>
             </div>
-            <DataNote>I, Ekin Efe Gungor, use what you write here only to answer you, and delete it within 6 months of our last message.</DataNote>
+            <DataNote>I, Ekin Efe Gungor, use what you write here to answer you, and delete it within 6 months of our last message.</DataNote>
+            <Checkbox
+                name="later"
+                checked={values.later}
+                onChange={(e) => setValues((v) => ({ ...v, later: e.target.checked }))}
+                label={<>{MAIL_CONSENT} <span className="text-cyber-muted">Optional. You can change your mind at any time by writing to me.</span></>}
+            />
             {problem && <p role="alert" className="font-mono text-sm text-cyber-offline">{problem}</p>}
             <CyberButton type="submit" icon={Send} disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send message'}</CyberButton>
         </form>
