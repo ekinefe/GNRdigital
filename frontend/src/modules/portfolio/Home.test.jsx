@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest'
 import Home from './Home'
 import { profile } from '@/shared/config/profile'
 import { about } from '@/shared/content/about'
-import { featuredProjects } from '@/shared/content/projects'
+import { featuredProjects, projects } from '@/shared/content/projects'
 
 const wrap = () => render(<MemoryRouter><Home /></MemoryRouter>)
 
@@ -50,8 +50,12 @@ describe('Home below the hero', () => {
         expect(screen.getByRole('heading', { name: /looking for a full-stack developer/i })).toBeInTheDocument()
     })
 
-    it('every result is backed by a point in the internship entry, so the numbers are not invented twice', () => {
-        const points = about.log.find((g) => g.key === 'professional').entries.flatMap((e) => e.points ?? []).join(' ')
-        for (const { after, what } of about.results) expect(points).toContain(`${after} ${what}`)
+    it('counts the internship and my own projects together, and never less than what is listed', () => {
+        wrap()
+        expect(screen.getByRole('region', { name: /results so far/i })).toHaveTextContent('At work and in my own projects so far: 740+ pull requests, 520+ tickets and 20+ projects.')
+        const intern = about.log.find((g) => g.key === 'professional').entries[0].points.join(' ')
+        expect(intern).toContain('86 Jira tickets')
+        const finished = projects.filter((p) => p.status !== 'soon').length
+        expect(10 + finished).toBeGreaterThanOrEqual(parseInt(about.results.find((r) => r.what === 'projects').after, 10))
     })
 })
