@@ -61,7 +61,7 @@ The look is quiet: a plain near-black background, one monospace typeface, one pi
 - Mobile first: no horizontal scroll from 320px up. Long unbroken headings use `[overflow-wrap:anywhere]`.
 
 ### Motion and effects
-- Motion is rare and means something. The Home donut and the small ALLOY logo on its project card (`logo.motion`, with a still version for reduced effects) and the row of selected projects on Home (one card every 3.5 seconds; it waits under the mouse or keyboard focus and has a pause button) are the only things that keep moving by themselves (the internship counts on Home count up once); everything else moves only in answer to the visitor (hover, focus, open, copy).
+- Motion is rare and means something. The Home donut and the small ALLOY logo on its project card (`logo.motion`, with a still version for reduced effects) and the row of selected projects on Home (one card every 3.5 seconds; it waits under the mouse or keyboard focus and has a pause button) are the only things that keep moving by themselves (the work counts on Home count up once); everything else moves only in answer to the visitor (hover, focus, open, copy).
 - Always go through `shared/config/effects.js`; respect the OS setting and the footer "Reduce effects" switch. Use the duration tokens (`duration-fast`, `-base`, `-slow`). Heavy effects sit in `SceneBoundary` and stop off screen or in a hidden tab. More in `docs/architecture.md` (Motion rules).
 - ASCII art is decorative: `aria-hidden`, never the only place something is said, and limited to the places in `docs/ascii.md` (the Home donut, the 404 and empty states, and two loading patterns that exist only while something loads). The scanline overlay is a visitor choice, off by default.
 
