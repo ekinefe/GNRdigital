@@ -115,11 +115,12 @@ export const about = {
         },
     ],
     // Results shown on Home: the internship and my own projects together, rounded down. Counted on 2027-01-02:
-    // pull requests: 88 at the internship + 656 merged ones of mine on GitHub = 744; tickets: the internship only;
+    // pull requests: 88 at the internship + 656 merged ones of mine on GitHub = 744;
+    // tickets: 86 in Jira at the internship + 443 closed ones of mine in Ticket Manager (without my co-founder's) = 529;
     // projects: 10+ at the internship + the finished ones in projects.js.
     results: [
         { before: '', after: '740+', what: 'pull requests' },
-        { before: '', after: '86', what: 'Jira tickets' },
+        { before: '', after: '520+', what: 'tickets' },
         { before: '', after: '20+', what: 'projects' },
     ],
     certificates: [

@@ -52,7 +52,7 @@ describe('Home below the hero', () => {
 
     it('counts the internship and my own projects together, and never less than what is listed', () => {
         wrap()
-        expect(screen.getByRole('region', { name: /results so far/i })).toHaveTextContent('At work and in my own projects so far: 740+ pull requests')
+        expect(screen.getByRole('region', { name: /results so far/i })).toHaveTextContent('At work and in my own projects so far: 740+ pull requests, 520+ tickets and 20+ projects.')
         const intern = about.log.find((g) => g.key === 'professional').entries[0].points.join(' ')
         expect(intern).toContain('86 Jira tickets')
         const finished = projects.filter((p) => p.status !== 'soon').length
