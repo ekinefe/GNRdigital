@@ -9,7 +9,7 @@ const LIST_LIMIT = 200;
 const RECENT = 5;
 
 export type ReceiveResult =
-  | { ok: true }
+  | { ok: true; from?: { name: string; email: string } } // `from` is missing when nothing was stored (a bot)
   | { ok: false; reason: 'invalid'; errors: Record<string, string> }
   | { ok: false; reason: 'limited'; wait: number };
 
@@ -30,7 +30,7 @@ export async function receiveMessage(db: D1, body: unknown, client: () => Promis
 
   await contactRecord(db, key);
   await insertRow(db, result.value);
-  return { ok: true };
+  return { ok: true, from: { name: result.value.name, email: result.value.email } };
 }
 
 export async function adminMessages(db: D1) {

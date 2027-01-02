@@ -14,6 +14,13 @@ describe('legal pages', () => {
         expect(screen.getByText(/keyed hash of their network address/i)).toBeInTheDocument()
         expect(screen.getByText(/I store your name, email address/i)).toBeInTheDocument()
     })
+    it('Privacy says why data is used, how long it is kept, who else handles it and the right to object', () => {
+        wrap(<Privacy />)
+        expect(screen.getByText(/answering people who write to me.*6\(1\)\(f\) and \(b\)/)).toHaveTextContent(/within 6 months of our last contact/)
+        expect(screen.getByText(/data processing agreement/)).toHaveTextContent(/outside the European Economic Area/)
+        expect(screen.getByText('You can object at any time')).toBeInTheDocument()
+        expect(document.body).not.toHaveTextContent(/kept until I delete/)
+    })
     it('Terms shows its last-updated date', () => {
         wrap(<Terms />)
         expect(screen.getByText(TERMS_UPDATED)).toBeInTheDocument()

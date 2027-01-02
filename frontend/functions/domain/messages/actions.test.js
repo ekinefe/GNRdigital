@@ -13,7 +13,7 @@ afterEach(() => db.close())
 
 describe('messages domain', () => {
   it('stores a valid message and lists it as unread', async () => {
-    expect(await receiveMessage(db, form(), client())).toEqual({ ok: true })
+    expect(await receiveMessage(db, form(), client())).toEqual({ ok: true, from: { name: 'Ada', email: 'ada@example.com' } })
     const { messages, unread } = await adminMessages(db)
     expect(messages).toHaveLength(1)
     expect(messages[0]).toMatchObject({ name: 'Ada', read: false })
