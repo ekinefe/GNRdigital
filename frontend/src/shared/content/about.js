@@ -114,12 +114,14 @@ export const about = {
             ],
         },
     ],
-    // Results shown on Home: counts from the internship entry above, with the same numbers (a test checks they match).
-    // Exact on 2027-01-01; the CV rounds them down to 80+.
+    // Results shown on Home: the internship and my own projects together, rounded down. Counted on 2027-01-02:
+    // pull requests: 88 at the internship + 656 merged ones of mine on GitHub = 744;
+    // tickets: 86 in Jira at the internship + 443 closed ones of mine in Ticket Manager (without my co-founder's) = 529;
+    // projects: 10+ at the internship + the finished ones in projects.js.
     results: [
-        { before: '', after: '88', what: 'pull requests' },
-        { before: '', after: '86', what: 'Jira tickets' },
-        { before: '', after: '10+', what: 'projects' },
+        { before: '', after: '740+', what: 'pull requests' },
+        { before: '', after: '520+', what: 'tickets' },
+        { before: '', after: '20+', what: 'projects' },
     ],
     certificates: [
         { name: 'ChatGPT Prompt Engineering for Developers', issuer: 'DeepLearning.AI', when: 'August 2025' },
