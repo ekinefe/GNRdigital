@@ -7,6 +7,7 @@ import CyberButton from '@/shared/ui/CyberButton';
 import Select from '@/shared/ui/Select';
 import Input from '@/shared/ui/Input';
 import Textarea from '@/shared/ui/Textarea';
+import DataNote from '@/shared/ui/DataNote';
 import { profile } from '@/shared/config/profile';
 import { useDocumentMeta } from '@/shared/hooks/useDocumentMeta';
 
@@ -76,6 +77,7 @@ const Feedback = () => {
                         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                             <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} /></label>
                         </div>
+                        <DataNote>I, Ekin Efe Gungor, use your report only to fix the site and to answer you if you left an address, and delete it within 6 months.</DataNote>
                         {problem && <p role="alert" className="font-mono text-sm text-cyber-offline">{problem}</p>}
                         <CyberButton type="submit" icon={Send} disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send report'}</CyberButton>
                     </form>

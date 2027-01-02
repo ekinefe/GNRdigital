@@ -14,6 +14,15 @@ const fill = () => {
 const send = () => fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
 
 describe('ContactForm', () => {
+  it('says what the data is used for and how long, without a box to tick, and opens the privacy page in a new tab', () => {
+    render(<ContactForm />)
+    expect(screen.getByText(/only to answer you, and delete it within 6 months/)).toBeInTheDocument()
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    const link = screen.getByRole('link', { name: 'privacy page' })
+    expect(link).toHaveAttribute('href', '/privacy')
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
   it('sends the fields (with an empty trap field) and then says it was sent', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply(201, { ok: true }))
     render(<ContactForm />)
