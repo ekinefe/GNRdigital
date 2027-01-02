@@ -3,6 +3,7 @@
 import React from 'react';
 import AdminFeedback from './AdminFeedback';
 import AdminLegal from './AdminLegal';
+import AdminMailingList from './AdminMailingList';
 import AdminMessages from './AdminMessages';
 import AdminPosts from './AdminPosts';
 import AdminProjects from './AdminProjects';
@@ -17,4 +18,5 @@ export const sections = [
     { path: 'feedback', label: 'Feedback', element: React.createElement(AdminFeedback) },
     { path: 'legal', label: 'Legal', element: React.createElement(AdminLegal) },
     { path: 'messages', label: 'Messages', element: React.createElement(AdminMessages) },
+    { path: 'mailing-list', label: 'Mailing list', element: React.createElement(AdminMailingList) },
 ];

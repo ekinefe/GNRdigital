@@ -7,6 +7,7 @@ import { failure, isAdminPath } from './infra/failure.ts';
 import { currentAdmin } from './app/admin/guard.ts';
 import { loginRoute, logoutRoute, meRoute } from './app/admin/auth.ts';
 import { messagesRoute, messageRoute } from './app/admin/messages.ts';
+import { consentsRoute, consentRoute } from './app/admin/consents.ts';
 import { contactRoute } from './app/public/contact.ts';
 import { adminPostsRoute, adminPostRoute } from './app/admin/posts.ts';
 import { summaryRoute } from './app/admin/summary.ts';
@@ -49,6 +50,8 @@ export const routes: Array<{ pattern: URLPattern; module: RouteModule }> = [
   { pattern: new URLPattern({ pathname: '/api/admin/summary' }), module: summaryRoute },
   { pattern: new URLPattern({ pathname: '/api/admin/messages' }), module: messagesRoute },
   { pattern: new URLPattern({ pathname: '/api/admin/messages/:id' }), module: messageRoute },
+  { pattern: new URLPattern({ pathname: '/api/admin/consents' }), module: consentsRoute },
+  { pattern: new URLPattern({ pathname: '/api/admin/consents/:id' }), module: consentRoute },
   { pattern: new URLPattern({ pathname: '/api/admin/posts' }), module: adminPostsRoute },
   { pattern: new URLPattern({ pathname: '/api/admin/posts/:id' }), module: adminPostRoute },
   { pattern: new URLPattern({ pathname: '/api/status' }), module: statusRoute },

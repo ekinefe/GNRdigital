@@ -1,8 +1,10 @@
 // Public contact form endpoint: POST /api/contact (ADR 0009). Stored in D1, read in the admin panel.
 import { receiveMessage } from '../../domain/messages/actions.ts';
 import { contactClientKey } from '../../domain/messages/limit.ts';
+import { recordConsent } from '../../domain/consents/actions.ts';
 import { dbOf } from '../../infra/d1.ts';
 import { jsonNoStore, sameOrigin } from '../../infra/http.ts';
+import { MAIL_CONSENT } from '../../../src/shared/config/mailConsent.js';
 
 type Context = { request: Request; env: { DB?: unknown; SESSION_SECRET?: string } };
 
@@ -20,7 +22,13 @@ async function send({ request, env }: Context): Promise<Response> {
   try { body = JSON.parse(text); } catch { return jsonNoStore({ error: 'Send the form as JSON.' }, 400); }
 
   const result = await receiveMessage(db, body, () => contactClientKey(request, env.SESSION_SECRET));
-  if (result.ok) return jsonNoStore({ ok: true }, 201);
+  if (result.ok) {
+    // Only the exact words count as consent. If it cannot be stored the person simply gets no email; the message is safe.
+    if (result.from && (body as { later?: unknown }).later === MAIL_CONSENT) {
+      try { await recordConsent(db, result.from, MAIL_CONSENT); } catch { console.error(JSON.stringify({ error: 'mail consent not stored; is migration 0011 applied?' })); }
+    }
+    return jsonNoStore({ ok: true }, 201);
+  }
   if (result.reason === 'invalid') return jsonNoStore({ error: 'Check the form.', errors: result.errors }, 400);
   return jsonNoStore({ error: 'You sent several messages recently. Please try again later or email me.' }, 429, { 'Retry-After': String(result.wait) });
 }
